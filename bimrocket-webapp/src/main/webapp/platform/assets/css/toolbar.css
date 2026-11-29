@@ -18,6 +18,7 @@
   --toolbar-button-hover-color: var(--hover-text-color);
   --toolbar-button-icon-size: 24px;
   --toolbar-button-icon-stroke-width: 1.25px;
+  --toolbar-button-background-transition: 0.2s;
   --toolbar-margin: var(--panel-margin);
   --toolbar-scroll-shadow-width: 24px;
   --toolbar-separator-color: var(--border-color);
@@ -163,13 +164,13 @@
   flex-shrink: 0;
   outline:none;
   transform: translate(0.5px, 0.5px);
-  transition: background-color 0.2s linear;
+  transition: background-color var(--toolbar-button-background-transition) linear;
 }
 
 .tool-button:focus
 {
   box-shadow: none;
-  transition: background-color 0.2s linear;
+  transition: background-color var(--toolbar-button-background-transition) linear;
 }
 
 .tool-button:hover,
@@ -185,7 +186,7 @@
   fill: var(--toolbar-button-color);
   stroke: var(--toolbar-button-color);
   stroke-width: var(--toolbar-button-icon-stroke-width);
-  transition: stroke 0.2s linear;
+  transition: stroke var(--toolbar-button-background-transition) linear;
 }
 
 .tool-button:hover,

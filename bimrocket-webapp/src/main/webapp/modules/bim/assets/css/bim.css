@@ -2,7 +2,6 @@
 
 .ifc-inspector-panel .body
 {
-  padding: 4px;
   display: flex;
   flex-direction: column;
 }
@@ -69,11 +68,6 @@
 
 
 /* bim-delta */
-
-.bim-delta-panel .body
-{
-  padding: 2px;
-}
 
 .bim-delta-panel .body .tab-panel > pre
 {

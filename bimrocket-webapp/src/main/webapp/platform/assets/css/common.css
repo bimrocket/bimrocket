@@ -185,6 +185,18 @@ input, select, textarea
   box-sizing: border-box;
 }
 
+input:focus, button:focus, select:focus, textarea:focus
+{
+  outline: none;
+  box-shadow: var(--focus-shadow);
+  transition: box-shadow 0.4s ease;
+}
+
+input:hover, button:hover, select:hover, textarea:hover
+{
+  background-color: var(--surface-field-hover);
+}
+
 input::placeholder
 {
   color: var(--text-color);
@@ -201,6 +213,25 @@ button
   color: var(--button-text-color);
   background-color: var(--surface-button);
   box-sizing: border-box;
+  margin: 3px;
+  box-shadow: 0px 0px 3px 0px rgba(50, 50, 50, 0.2);
+}
+
+button:disabled
+{
+  outline: none;
+  opacity: 0.5;
+}
+
+button:disabled:hover
+{
+  background-color: var(--surface-button);
+}
+
+button:active
+{
+  box-shadow:none;
+  outline: none;
 }
 
 button.main
@@ -251,18 +282,6 @@ input[type=color]
   padding: 2px;
 }
 
-input:focus, button:focus, select:focus, textarea:focus
-{
-  outline: none;
-  box-shadow: var(--focus-shadow);
-  transition: box-shadow 0.4s ease;
-}
-
-input:hover, button:hover, select:hover, textarea:hover
-{
-  background-color: var(--surface-field-hover);
-}
-
 a
 {
   color: var(--link-text-color);
@@ -275,24 +294,6 @@ a:focus
   outline-offset: 1px;
   outline-width: 1px;
   border-radius: 0;
-}
-
-button
-{
-  margin: 3px;
-  box-shadow: 0px 0px 3px 0px rgba(50, 50, 50, 0.2);
-}
-
-button:disabled
-{
-  outline: none;
-  opacity: 0.5;
-}
-
-button:active
-{
-  box-shadow:none;
-  outline: none;
 }
 
 input[readonly]

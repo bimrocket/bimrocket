@@ -28,7 +28,6 @@ div.inspector-toolbar
 div.inspector-properties
 {
   height: 100%;
-  padding: 2px;
   box-sizing: border-box;
   overflow: auto;
 }

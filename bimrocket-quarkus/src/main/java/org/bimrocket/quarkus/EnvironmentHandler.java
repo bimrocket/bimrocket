@@ -28,59 +28,67 @@
  * and
  * https://www.gnu.org/licenses/lgpl.txt
  */
-package org.bimrocket.api.env;
+package org.bimrocket.quarkus;
 
-import jakarta.annotation.security.PermitAll;
-import jakarta.enterprise.context.RequestScoped;
+import io.vertx.ext.web.Router;
+import io.vertx.ext.web.RoutingContext;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import org.apache.commons.io.IOUtils;
 import org.eclipse.microprofile.config.Config;
-import org.eclipse.microprofile.openapi.annotations.Operation;
-import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 /**
  *
  * @author realor
  */
-@Path("env")
-@RequestScoped
-@Tag(name="Environment", description="Frontend environment")
-public class EnvironmentEndpoint
+@ApplicationScoped
+public class EnvironmentHandler
 {
   static final String ENV_PATH = "frontend.env.path";
 
   @Inject
   Config config;
+  
+  public void init(@Observes Router router)
+  {
+    router.get("/Environment.js")
+      .handler(this::getEnvironment);
+  }
 
-  @GET
-  @Path("/Environment.js")
-  @Produces("application/javascript")
-  @PermitAll
-  @Operation(summary = "Get JS environment")
-  public String getEnvironment() throws IOException
+  private void getEnvironment(RoutingContext rc)
   {
     File file = config.getOptionalValue(ENV_PATH, File.class).orElse(null);
+    
+    String js = null;
+    
     if (file != null && file.exists())
     {
       try (InputStream fis = new FileInputStream(file))
       {
-        return IOUtils.toString(fis, "UTF-8");
+        js = IOUtils.toString(fis, "UTF-8");
+      }
+      catch (IOException ex)
+      {
       }
     }
-
-    return """
-      export const Environment =
-      {
-        SERVER_URL : "",
-        MODULES : ["base", "design", "analysis", "bim", "gis", "control"]
-      };
-      """;
+    
+    if (js == null)
+    {
+      js = """
+        export const Environment =
+        {
+          SERVER_URL : "",
+          MODULES : ["base", "design", "analysis", "bim", "gis", "control"]
+        };
+        """;
+    }
+    rc.response()
+      .putHeader("Content-Type", "application/javascript; charset=UTF-8")
+      .end(js);
   }
 }

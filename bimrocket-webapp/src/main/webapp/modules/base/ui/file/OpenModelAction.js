@@ -79,6 +79,11 @@ class OpenModelAction extends FileAction
       {
         application.useTool("orbit");
       }
+
+      if (application.panelManager.isMobileScreen)
+      {
+        fileExplorer.minimized = true;
+      }
     };
 
     // read FILE

@@ -8,7 +8,9 @@ import * as THREE from "three";
 
 class GeometryUtils
 {
+  static MAX_FLOAT32 = 100000;
   static PRECISION = 0.00001;
+
   static _vector1 = new THREE.Vector3();
   static _vector2 = new THREE.Vector3();
   static _vector3 = new THREE.Vector3();
@@ -254,27 +256,46 @@ class GeometryUtils
   }
 
   /**
-   * Returns the offset vector that should be subtracted from the given point
-   * to avoid lost of precision when its coordinates are represented with float32.
+   * Returns a bitmask representing the overflow along each axis for the
+   * given point, when its coordinates are represented using float32 numbers.
    *
-   * @param {THREE.Vector2 | THREE.Vector3} point
-   * @returns {THREE.Vector3} the offsetVector
+   * @param {THREE.Vector2 | THREE.Vector3} point - the point
+   * @returns {number} the overflow bit mask => [z,y,x]
+   */
+  static getOverflowForFloat32(point)
+  {
+    const maxFloat32 = this.MAX_FLOAT32;
+
+    const xOverflow = Math.abs(point.x) > maxFloat32;
+    const yOverflow = Math.abs(point.y) > maxFloat32;
+    const zOverflow = point.isVector3 && Math.abs(point.z) > maxFloat32;
+
+    let overflow = xOverflow ? 1 : 0;
+    overflow += yOverflow ? 2 : 0;
+    overflow += zOverflow ? 4 : 0;
+
+    return overflow;
+  }
+
+  /**
+   * Returns the offset vector that should be subtracted from the given point
+   * to avoid lost of precision when its coordinates are represented using
+   * float32 numbers.
+   *
+   * @param {THREE.Vector2 | THREE.Vector3} point - the point
+   * @returns {THREE.Vector3} the offsetVector or null if there is no overflow
    */
   static getOffsetVectorForFloat32(point)
   {
-    const maxCoord = 10000;
     let offsetVector = null;
 
-    let xOverflow = Math.abs(point.x) > maxCoord;
-    let yOverflow = Math.abs(point.y) > maxCoord;
-    let zOverflow = point.isVector3 && Math.abs(point.z) > maxCoord;
-
-    if (xOverflow || yOverflow || zOverflow)
+    const overflow = this.getOverflowForFloat32(point);
+    if (overflow)
     {
       offsetVector = new THREE.Vector3();
-      if (xOverflow) offsetVector.x = point.x;
-      if (yOverflow) offsetVector.y = point.y;
-      if (zOverflow) offsetVector.z = point.z;
+      if (overflow & 0x01) offsetVector.x = point.x;
+      if (overflow & 0x02) offsetVector.y = point.y;
+      if (overflow & 0x04) offsetVector.z = point.z;
     }
     return offsetVector;
   }
@@ -289,13 +310,14 @@ class GeometryUtils
   {
     for (let ring of rings)
     {
-      for (let i = 0; i < ring.length - 1; i++)
+      const last = ring.length - 1;
+      for (let i = 0; i < last; i++)
       {
         ring[i].sub(offsetVector);
       }
-      if (ring[0] !== ring[ring.length - 1])
+      if (ring[0] !== ring[last])
       {
-        ring[ring.length - 1].sub(offsetVector);
+        ring[last].sub(offsetVector);
       }
     }
   }

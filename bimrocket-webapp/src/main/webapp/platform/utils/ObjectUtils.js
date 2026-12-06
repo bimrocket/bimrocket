@@ -9,13 +9,12 @@ import { Profile } from "platform/core/Profile.js";
 import { Solid } from "platform/core/Solid.js";
 import { SolidGeometry } from "platform/core/SolidGeometry.js";
 import { CSS2DObject } from "platform/renderers/CSS2DRenderer.js";
+import { GeometryUtils } from "platform/utils/GeometryUtils.js";
 import * as THREE from "three";
 
 class ObjectUtils
 {
   static ORIGINAL_MATERIAL = "originalMaterial";
-
-  static MAX_FLOAT32 = 10000;
 
   static HIGHLIGHT_BOX = "box";
   static HIGHLIGHT_EDGES = "edges";
@@ -624,7 +623,7 @@ class ObjectUtils
     const offset = delta.addVectors(center, baseObject.position).length();
 
     // only reduce coordinates if offset > MAX_FLOAT32
-    if (offset > this.MAX_FLOAT32)
+    if (offset > GeometryUtils.MAX_FLOAT32)
     {
       center.negate();
       baseObject.position.copy(center);
@@ -652,9 +651,7 @@ class ObjectUtils
 
     let vertex = geometry.vertices[0];
 
-    if (Math.abs(vertex.x) < this.MAX_FLOAT32 &&
-        Math.abs(vertex.y) < this.MAX_FLOAT32 &&
-        Math.abs(vertex.z) < this.MAX_FLOAT32) return false;
+    if (GeometryUtils.getOverflowForFloat32(vertex) === 0) return false;
 
     // offset is required
     geometry = geometry.clone();

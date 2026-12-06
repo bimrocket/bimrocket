@@ -1105,7 +1105,6 @@ class IfcGeometricSetHelper extends IfcGeometricRepresentationItemHelper
 registerIfcHelperClass(IfcGeometricSetHelper);
 
 
-
 class IfcHalfSpaceSolidHelper extends IfcGeometricRepresentationItemHelper
 {
   constructor(loader, entity)
@@ -1372,6 +1371,7 @@ class IfcTriangulatedFaceSetHelper extends IfcGeometricRepresentationItemHelper
       let solid = new Solid();
       solid.updateGeometry(geometry, true);
       this.object3D = solid;
+      ObjectUtils.reduceSolidCoordinates(this.object3D);
     }
     return this.object3D;
   }
@@ -1428,6 +1428,7 @@ class IfcPolygonalFaceSetHelper extends IfcGeometricRepresentationItemHelper
         }
       }
       this.object3D = new Solid(geometry);
+      ObjectUtils.reduceSolidCoordinates(this.object3D);
     }
     return this.object3D;
   }
@@ -1488,14 +1489,37 @@ class IfcSweptAreaSolidHelper extends IfcGeometricRepresentationItemHelper
         let solid = new Solid();
         solid.add(profile);
         solid.builder = builder;
-        ObjectBuilder.build(solid);
+
+        let matrix = null;
+        let profileOffset = null;
 
         if (swept.Position)
         {
-          const matrix = this.helper(swept.Position).getMatrix();
+          matrix = this.helper(swept.Position).getMatrix();
+        }
+
+        if (GeometryUtils.getOverflowForFloat32(profile.position))
+        {
+          profileOffset = profile.position.clone();
+          profile.position.set(0, 0, 0);
+          profile.updateMatrix();
+
+          let positionMatrix = matrix;
+          matrix = new THREE.Matrix4().makeTranslation(
+            profileOffset.x, profileOffset.y, profileOffset.z);
+          if (positionMatrix)
+          {
+            matrix.premultiply(positionMatrix);
+          }
+        }
+
+        if (matrix)
+        {
           matrix.decompose(solid.position, solid.quaternion, solid.scale);
           solid.updateMatrix();
         }
+        
+        ObjectBuilder.build(solid);
         solids.push(solid);
       }
       catch (ex)
@@ -1506,7 +1530,6 @@ class IfcSweptAreaSolidHelper extends IfcGeometricRepresentationItemHelper
     if (solids.length === 0)
     {
       this.object3D = new Solid();
-      this.object3D = swept;
     }
     else if (solids.length === 1)
     {
@@ -2195,12 +2218,24 @@ class IfcArbitraryClosedProfileDefHelper extends IfcProfileDefHelper
       const profileDef = this.entity;
 
       const curve = profileDef.OuterCurve; // IfcCurve
-      const curvePoints = this.helper(curve).getPoints();
+      let curvePoints = this.helper(curve).getPoints();
       if (curvePoints)
       {
+        const offsetVector =
+          GeometryUtils.getOffsetVectorForFloat32(curvePoints[0]);
+        if (offsetVector)
+        {
+          curvePoints = GeometryUtils.cloneRing(curvePoints);
+          GeometryUtils.offsetRings(offsetVector, curvePoints);
+        }
         const shape = new THREE.Shape();
         this.addPointsToPath(shape, curvePoints);
         this.profile = new Profile(new ProfileGeometry(shape));
+        if (offsetVector)
+        {
+          this.profile.position.copy(offsetVector);
+          this.profile.updateMatrix();
+        }
       }
       else
       {
@@ -2241,6 +2276,13 @@ class IfcArbitraryProfileDefWithVoidsHelper
       let curvePoints = this.helper(curve).getPoints();
       if (curvePoints)
       {
+        const offsetVector =
+          GeometryUtils.getOffsetVectorForFloat32(curvePoints[0]);
+        if (offsetVector)
+        {
+          curvePoints = GeometryUtils.cloneRing(curvePoints);
+          GeometryUtils.offsetRings(offsetVector, curvePoints);
+        }
         const shape = new THREE.Shape();
         this.addPointsToPath(shape, curvePoints);
 
@@ -2250,6 +2292,11 @@ class IfcArbitraryProfileDefWithVoidsHelper
           curvePoints = this.helper(innerCurve).getPoints();
           if (curvePoints)
           {
+            if (offsetVector)
+            {
+              curvePoints = GeometryUtils.cloneRing(curvePoints);
+              GeometryUtils.offsetRings(offsetVector, curvePoints);
+            }
             let hole = new THREE.Path();
             this.addPointsToPath(hole, curvePoints);
             shape.holes.push(hole);
@@ -2260,6 +2307,11 @@ class IfcArbitraryProfileDefWithVoidsHelper
           }
         }
         this.profile = new Profile(new ProfileGeometry(shape));
+        if (offsetVector)
+        {
+          this.profile.position.copy(offsetVector);
+          this.profile.updateMatrix();
+        }
       }
     }
     return this.profile;
@@ -2926,6 +2978,7 @@ class IfcConnectedFaceSetHelper extends IfcHelper
       }
       solid.updateGeometry(geometry, optimize);
       this.object3D = solid;
+      ObjectUtils.reduceSolidCoordinates(this.object3D);
     }
     return this.object3D;
   }

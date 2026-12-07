@@ -56,6 +56,7 @@ public class SvgSpriteGenerator
   static final String SVG_NS = "http://www.w3.org/2000/svg";
   static final String NORMALIZE_FLAG = "normalize";
   static final String STACK_FLAG = "stack";
+  static final String MASK_FLAG = "mask";
   static final String FILL_FLAG = "fill";
 
   static final String[] STYLE_ATTRIBUTES = new String[]
@@ -99,13 +100,15 @@ public class SvgSpriteGenerator
     if (files.isEmpty() || files.size() % 2 == 1)
     {
       System.out.println(
-        "arguments: [-%s] [-%s] [-%s] [<inputDir> <outputFile>]*"
-         .formatted(NORMALIZE_FLAG, STACK_FLAG, FILL_FLAG));
+        "arguments: [-%s] [-%s] [-%s] [-%s] [<inputDir> <outputFile>]*"
+         .formatted(NORMALIZE_FLAG, STACK_FLAG, MASK_FLAG, FILL_FLAG));
 
       System.out.println("  -%s: change stroke and fill colors to currentColor."
         .formatted(NORMALIZE_FLAG));
       System.out.println("  -%s: use svg tag for icons (instead of symbol)."
         .formatted(STACK_FLAG));
+      System.out.println("  -%s: generate mask tag for icons (instead of symbol)."
+        .formatted(MASK_FLAG));
       System.out.println("  -%s: when normalize, fill icons by default."
         .formatted(FILL_FLAG));
     }
@@ -148,7 +151,6 @@ public class SvgSpriteGenerator
     Document spriteDoc =
       factory.newDocumentBuilder().newDocument();
 
-
     Element spriteRoot = spriteDoc.createElementNS(SVG_NS, "svg");
 
     spriteRoot.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -163,6 +165,11 @@ public class SvgSpriteGenerator
         svg > svg:target { display: inline; }
         """);
       spriteRoot.appendChild(style);
+    }
+    else if (flags.contains(MASK_FLAG))
+    {
+      Element defs = spriteDoc.createElementNS(SVG_NS, "defs");
+      spriteRoot.appendChild(defs);
     }
 
     List<Path> icons = Files.list(inputDir)
@@ -237,6 +244,55 @@ public class SvgSpriteGenerator
       }
 
       copyNodes(iconSvg, spriteDoc, innerSvg);
+      Element spriteRoot = spriteDoc.getDocumentElement();
+      spriteRoot.appendChild(innerSvg);
+    }
+    else if (flags.contains(MASK_FLAG)) // generate a mask
+    {
+      Element mask = spriteDoc.createElementNS(SVG_NS, "mask");
+
+      mask.setAttribute("id", id);
+      mask.setAttribute("maskUnits", "objectBoundingBox");
+      mask.setAttribute("maskContentUnits", "objectBoundingBox");
+      mask.setAttribute("x", "0");
+      mask.setAttribute("y", "0");
+      mask.setAttribute("width", "1");
+      mask.setAttribute("height", "1");
+      mask.setAttribute("mask-type", "alpha");
+
+      Element group = spriteDoc.createElementNS(SVG_NS, "g");
+      mask.appendChild(group);
+
+      String viewBox = iconSvg.getAttribute("viewBox");
+      if (viewBox != null)
+      {
+        iconSvg.removeAttribute("viewBox");
+        float size;
+        try
+        {
+          String[] parts = viewBox.split(" ");
+          size = Float.parseFloat(parts[2]);
+        }
+        catch (Exception ex)
+        {
+          size = 24;
+        }
+        float scale = 1 / size;
+        group.setAttribute("transform", "scale(" + scale + ")");
+      }
+
+      for (String attribute : STYLE_ATTRIBUTES)
+      {
+        String value = iconSvg.getAttribute(attribute);
+        if (!value.isEmpty())
+        {
+          group.setAttribute(attribute, value);
+        }
+      }
+
+      copyNodes(iconSvg, spriteDoc, group);
+      Element spriteRoot = spriteDoc.getDocumentElement();
+      spriteRoot.getFirstChild().appendChild(mask);
     }
     else // generate svg sprite with symbols
     {
@@ -255,13 +311,14 @@ public class SvgSpriteGenerator
       }
 
       copyNodes(iconSvg, spriteDoc, symbol);
+      Element spriteRoot = spriteDoc.getDocumentElement();
+      spriteRoot.appendChild(symbol);
     }
   }
 
   private static void copyNodes(Node iconSvg, Document spriteDoc, Node element)
   {
     Node child = iconSvg.getFirstChild();
-    Element spriteRoot = spriteDoc.getDocumentElement();
 
     while (child != null)
     {
@@ -293,7 +350,6 @@ public class SvgSpriteGenerator
       }
       child = child.getNextSibling();
     }
-    spriteRoot.appendChild(element);
   }
 
   private static String getId(Path file)

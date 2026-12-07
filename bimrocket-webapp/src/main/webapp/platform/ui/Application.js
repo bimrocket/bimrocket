@@ -1827,6 +1827,20 @@ class Application
     if (!this.setup.theme) this.setup.theme = "quartz";
     CSSManager.setCurrentTheme(this.setup.theme);
     await CSSManager.update();
+
+    // Font loading
+    await this.loadFonts();
+  }
+
+  async loadFonts()
+  {
+    const promises = [];
+
+    for (const font of document.fonts)
+    {
+      promises.push(font.load());
+    }
+    await Promise.all(promises);
   }
 
   showLogo()

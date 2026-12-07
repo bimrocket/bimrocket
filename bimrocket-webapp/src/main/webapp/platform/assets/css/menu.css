@@ -506,11 +506,11 @@ menu.contextmenu
 
 .contextmenu-button[aria-expanded="false"]::before
 {
-  mask-image: url(../icons/menu.svg#context-menu-show);
+  mask-image: url(#icon-menu-context-menu-show);
 }
 
 .contextmenu-button[aria-expanded="true"]::before
 {
-  mask-image: url(../icons/menu.svg#context-menu-hide);
+  mask-image: url(#icon-menu-context-menu-hide);
 }
 

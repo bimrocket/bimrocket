@@ -42,42 +42,42 @@ ul.outliner li > div.invisible::before
 
 ul.outliner li > div::before
 {
-  mask-image: url(../icons/outliner.svg#default);
+  mask-image: url(#icon-outliner-default);
 }
 
 ul.outliner li.Group > div::before
 {
-  mask-image: url(../icons/outliner.svg#group)
+  mask-image: url(#icon-outliner-group)
 }
 
 ul.outliner li.Solid > div::before
 {
-  mask-image: url(../icons/outliner.svg#solid)
+  mask-image: url(#icon-outliner-solid)
 }
 
 ul.outliner li.Profile > div::before
 {
-  mask-image: url(../icons/outliner.svg#profile)
+  mask-image: url(#icon-outliner-profile)
 }
 
 ul.outliner li.Cord > div::before
 {
-  mask-image: url(../icons/outliner.svg#cord)
+  mask-image: url(#icon-outliner-cord)
 }
 
 ul.outliner li.Mesh > div::before
 {
-  mask-image: url(../icons/outliner.svg#mesh)
+  mask-image: url(#icon-outliner-mesh)
 }
 
 ul.outliner li.Points > div::before
 {
-  mask-image: url(../icons/outliner.svg#points)
+  mask-image: url(#icon-outliner-points)
 }
 
 ul.outliner li.Text2D > div::before
 {
-  mask-image: url(../icons/outliner.svg#text2D)
+  mask-image: url(#icon-outliner-text2D)
 }
 
 ul.outliner li.AmbientLight > div::before,
@@ -87,65 +87,65 @@ ul.outliner li.AreaLight > div::before,
 ul.outliner li.HemisphereLight > div::before,
 ul.outliner li.SpotLight > div::before
 {
-  mask-image: url(../icons/outliner.svg#light);
+  mask-image: url(#icon-outliner-light);
 }
 
 ul.outliner li.PerspectiveCamera > div::before,
 ul.outliner li.OrthographicCamera > div::before
 {
-  mask-image: url(../icons/outliner.svg#camera);
+  mask-image: url(#icon-outliner-camera);
 }
 
 ul.outliner li.Cloner > div::before
 {
-  mask-image: url(../icons/outliner.svg#cloner);
+  mask-image: url(#icon-outliner-cloner);
 }
 
 ul.outliner li.CircleBuilder > div::before,
 ul.outliner li.CircleHollowBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#circle);
+  mask-image: url(#icon-outliner-circle);
 }
 
 ul.outliner li.RectangleBuilder > div::before,
 ul.outliner li.RectangleHollowBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#rectangle);
+  mask-image: url(#icon-outliner-rectangle);
 }
 
 ul.outliner li.EllipseBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#ellipse);
+  mask-image: url(#icon-outliner-ellipse);
 }
 
 ul.outliner li.TrapeziumBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#trapezium);
+  mask-image: url(#icon-outliner-trapezium);
 }
 
 ul.outliner li.IProfileBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#iprofile);
+  mask-image: url(#icon-outliner-iprofile);
 }
 
 ul.outliner li.LProfileBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#lprofile);
+  mask-image: url(#icon-outliner-lprofile);
 }
 
 ul.outliner li.TProfileBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#tprofile);
+  mask-image: url(#icon-outliner-tprofile);
 }
 
 ul.outliner li.UProfileBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#uprofile);
+  mask-image: url(#icon-outliner-uprofile);
 }
 
 ul.outliner li.ZProfileBuilder > div::before
 {
-  mask-image: url(../icons/outliner.svg#zprofile);
+  mask-image: url(#icon-outliner-zprofile);
 }
 
 

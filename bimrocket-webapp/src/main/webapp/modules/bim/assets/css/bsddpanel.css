@@ -83,12 +83,12 @@
 
 .bsdd-panel > .body .tab-panel ul.items.dictionaries > li > div.main::before
 {
-  mask-image: url(../icons/bsdd.svg#dictionary);
+  mask-image: url(#icon-bsdd-dictionary);
 }
 
 .bsdd-panel > .body .tab-panel ul.items.classes > li > div.main::before
 {
-  mask-image: url(../icons/bsdd.svg#class);
+  mask-image: url(#icon-bsdd-class);
 }
 
 .bsdd-panel > .body .tab-panel ul.items > li > div.detail
@@ -136,7 +136,7 @@
 {
   content: "";
   display: block;
-  mask-image: url("../icons/bsdd.svg#chevron");
+  mask-image: url(#icon-bsdd-chevron);
   mask-size: 20px 20px;
   mask-repeat: no-repeat;
   background-color: var(--text-color);
@@ -256,7 +256,7 @@
 .bsdd-panel .tabbed-pane > .body > .tab-panel .form .properties .pset .header > button::before
 {
   content: "";
-  mask-image: url("../icons/bsdd.svg#chevron");
+  mask-image: url(#icon-bsdd-chevron);
   mask-size: 20px 20px;
   mask-repeat: no-repeat;
   background-color: var(--text-color);
@@ -378,7 +378,7 @@
 .bsdd-panel .tabbed-pane > .body .tab-panel .form .properties .property .help button.desc-button::before
 {
   content: "";
-  mask-image: url("../icons/bsdd.svg#chevron");
+  mask-image: url(#icon-bsdd-chevron);
   mask-size: 20px 20px;
   mask-repeat: no-repeat;
   background-color: var(--text-color);

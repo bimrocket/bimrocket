@@ -194,6 +194,12 @@ class Application
     headerElem.appendChild(logoButton);
 
     IconManager.setSprite("platform", "platform/assets/icons/misc.svg");
+    IconManager.setSprite("file", "platform/assets/icons/file.svg");
+    IconManager.setSprite("inspector", "platform/assets/icons/inspector.svg");
+    IconManager.setSprite("menu", "platform/assets/icons/menu.svg");
+    IconManager.setSprite("outliner", "platform/assets/icons/outliner.svg");
+    IconManager.setSprite("tree", "platform/assets/icons/tree.svg");
+
     Controls.addIcon(logoButton, "bimrocket", "logo");
 
     const setup = this.setup;

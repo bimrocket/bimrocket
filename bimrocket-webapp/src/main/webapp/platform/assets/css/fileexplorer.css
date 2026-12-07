@@ -148,17 +148,17 @@
 
 .fileexplorer-panel .entry.service > div::before
 {
-  mask-image: url(../icons/file.svg#service);
+  mask-image: url(#icon-file-service);
 }
 
 .fileexplorer-panel .entry.collection > div::before
 {
-  mask-image: url(../icons/file.svg#collection);
+  mask-image: url(#icon-file-collection);
 }
 
 .fileexplorer-panel .entry.file > div::before
 {
-  mask-image: url(../icons/file.svg#file);
+  mask-image: url(#icon-file-file);
 }
 
 .fileexplorer-panel .entry.selected,
@@ -193,40 +193,40 @@
 
 .fileexplorer-panel .entry.file.brf > div::before
 {
-  mask-image: url(../icons/file.svg#brf);
+  mask-image: url(#icon-file-brf);
 }
 
 .fileexplorer-panel .entry.file.ifc > div::before
 {
-  mask-image: url(../icons/file.svg#ifc);
+  mask-image: url(#icon-file-ifc);
 }
 
 .fileexplorer-panel .entry.file.image > div::before
 {
-  mask-image: url(../icons/file.svg#image);
+  mask-image: url(#icon-file-image);
 }
 
 .fileexplorer-panel .entry.file.model3d > div::before
 {
-  mask-image: url(../icons/file.svg#model3d);
+  mask-image: url(#icon-file-model3d);
 }
 
 .fileexplorer-panel .entry.file.pdf > div::before
 {
-  mask-image: url(../icons/file.svg#pdf);
+  mask-image: url(#icon-file-pdf);
 }
 
 .fileexplorer-panel .entry.file.report > div::before
 {
-  mask-image: url(../icons/file.svg#report);
+  mask-image: url(#icon-file-report);
 }
 
 .fileexplorer-panel .entry.file.script > div::before
 {
-  mask-image: url(../icons/file.svg#script);
+  mask-image: url(#icon-file-script);
 }
 
 .fileexplorer-panel .entry.file.snapshot > div::before
 {
-  mask-image: url(../icons/file.svg#snapshot);
+  mask-image: url(#icon-file-snapshot);
 }

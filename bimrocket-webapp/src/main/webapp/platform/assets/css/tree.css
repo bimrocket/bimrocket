@@ -76,10 +76,7 @@ ul.tree li > button.ec::before
   position: absolute;
   inset: 0;
   background-color: var(--tree-color);
-  mask-image: url(../icons/tree.svg#chevron);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: var(--tree-icon-size);
+  mask-image: url(#icon-tree-chevron);
   transition: 0.1s transform linear;
 }
 
@@ -124,10 +121,7 @@ ul.tree li > div::before
 {
   content: "";
   background-color: var(--tree-color);
-  mask-image: url(../icons/tree.svg#leaf);
-  mask-repeat: no-repeat;
-  mask-position: center center;
-  mask-size: var(--tree-icon-size);
+  mask-image: url(#icon-tree-leaf);
   width: var(--tree-icon-size);
   height: var(--tree-icon-size);
   pointer-events: none;
@@ -136,7 +130,7 @@ ul.tree li > div::before
 
 ul.tree li.hc > div::before
 {
-  mask-image: url(../icons/tree.svg#node);
+  mask-image: url(#icon-tree-node);
 }
 
 ul.tree li > div:hover
@@ -175,18 +169,18 @@ ul.tree li > button.contextmenu_button
 
 ul.tree li.string > div::before
 {
-  mask-image: url(../icons/inspector.svg#string);
+  mask-image: url(#icon-inspector-string);
   background-color: var(--string-color);
 }
 
 ul.tree li.boolean > div::before
 {
-  mask-image: url(../icons/inspector.svg#boolean);
+  mask-image: url(#icon-inspector-boolean);
   background-color: var(--boolean-color);
 }
 
 ul.tree li.number > div::before
 {
-  mask-image: url(../icons/inspector.svg#number);
+  mask-image: url(#icon-inspector-number);
   background-color: var(--number-color);
 }

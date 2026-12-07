@@ -88,32 +88,32 @@
 
 .inspect-geometry ul.tree li.face > div::before
 {
-  mask-image: url(../icons/geometry.svg#loop);
+  mask-image: url(#icon-geometry-loop);
 }
 
 .inspect-geometry ul.tree li.face.holes > div::before
 {
-  mask-image: url(../icons/geometry.svg#face);
+  mask-image: url(#icon-geometry-face);
 }
 
 .inspect-geometry ul.tree li.loop > div::before
 {
-  mask-image: url(../icons/geometry.svg#loop);
+  mask-image: url(#icon-geometry-loop);
 }
 
 .inspect-geometry ul.tree li.hole > div::before
 {
-  mask-image: url(../icons/geometry.svg#hole);
+  mask-image: url(#icon-geometry-hole);
 }
 
 .inspect-geometry ul.tree li.vertex > div::before
 {
-  mask-image: url(../icons/geometry.svg#vertex);
+  mask-image: url(#icon-geometry-vertex);
 }
 
 .inspect-geometry ul.tree li.normal > div::before
 {
-  mask-image: url(../icons/geometry.svg#normal);
+  mask-image: url(#icon-geometry-normal);
 }
 
 .inspect-geometry ul.summary

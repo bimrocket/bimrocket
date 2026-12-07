@@ -2,217 +2,217 @@
 
 ul.tree li.IfcBeam > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcBeam);
+  mask-image: url(#icon-ifc-IfcBeam);
 }
 
 ul.tree li.IfcFacility > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFacility);
+  mask-image: url(#icon-ifc-IfcFacility);
 }
 
 ul.tree li.IfcBuilding > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcBuilding);
+  mask-image: url(#icon-ifc-IfcBuilding);
 }
 
 ul.tree li.IfcBuildingElementPart > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcBuildingElementPart);
+  mask-image: url(#icon-ifc-IfcBuildingElementPart);
 }
 
 ul.tree li.IfcBuildingStorey > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcBuildingStorey);
+  mask-image: url(#icon-ifc-IfcBuildingStorey);
 }
 
 ul.tree li.IfcRoad > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRoad);
+  mask-image: url(#icon-ifc-IfcRoad);
 }
 
 ul.tree li.IfcRoadPart > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRoadPart);
+  mask-image: url(#icon-ifc-IfcRoadPart);
 }
 
 ul.tree li.IfcEarthworksFill > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcEarthworksFill);
+  mask-image: url(#icon-ifc-IfcEarthworksFill);
 }
 
 ul.tree li.IfcCourse > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcCourse);
+  mask-image: url(#icon-ifc-IfcCourse);
 }
 
 ul.tree li.IfcClassification > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcClassification);
+  mask-image: url(#icon-ifc-IfcClassification);
 }
 
 ul.tree li.IfcClassificationReference > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcClassificationReference);
+  mask-image: url(#icon-ifc-IfcClassificationReference);
 }
 
 ul.tree li.IfcColumn > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcColumn);
+  mask-image: url(#icon-ifc-IfcColumn);
 }
 
 ul.tree li.IfcCovering > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcCovering);
+  mask-image: url(#icon-ifc-IfcCovering);
 }
 
 ul.tree li.IfcPavement > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcPavement);
+  mask-image: url(#icon-ifc-IfcPavement);
 }
 
 ul.tree li.IfcCurtainWall > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcCurtainWall);
+  mask-image: url(#icon-ifc-IfcCurtainWall);
 }
 
 ul.tree li.IfcDistributionFlowElement > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcDistributionFlowElement);
+  mask-image: url(#icon-ifc-IfcDistributionFlowElement);
 }
 
 ul.tree li.IfcDoor > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcDoor);
+  mask-image: url(#icon-ifc-IfcDoor);
 }
 
 ul.tree li.IfcFlowFitting > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFlowFitting);
+  mask-image: url(#icon-ifc-IfcFlowFitting);
 }
 
 ul.tree li.IfcFlowSegment > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFlowSegment);
+  mask-image: url(#icon-ifc-IfcFlowSegment);
 }
 
 ul.tree li.IfcFlowTerminal > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFlowTerminal);
+  mask-image: url(#icon-ifc-IfcFlowTerminal);
 }
 
 ul.tree li.IfcFooting > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFooting);
+  mask-image: url(#icon-ifc-IfcFooting);
 }
 
 ul.tree li.IfcFurnishingElement > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcFurnishingElement);
+  mask-image: url(#icon-ifc-IfcFurnishingElement);
 }
 
 ul.tree li.IfcGroup > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcGroup);
+  mask-image: url(#icon-ifc-IfcGroup);
 }
 
 ul.tree li.IfcMember > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcMember);
+  mask-image: url(#icon-ifc-IfcMember);
 }
 
 ul.tree li.IfcOpeningElement > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcOpeningElement);
+  mask-image: url(#icon-ifc-IfcOpeningElement);
 }
 
 ul.tree li.IfcVoidingFeature > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcVoidingFeature);
+  mask-image: url(#icon-ifc-IfcVoidingFeature);
 }
 
 ul.tree li.IfcPlate > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcPlate);
+  mask-image: url(#icon-ifc-IfcPlate);
 }
 
 ul.tree li.IfcPile > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcPile);
+  mask-image: url(#icon-ifc-IfcPile);
 }
 
 ul.tree li.IfcProject > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcProject);
+  mask-image: url(#icon-ifc-IfcProject);
 }
 
 ul.tree li.IfcRailing > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRailing);
+  mask-image: url(#icon-ifc-IfcRailing);
 }
 
 ul.tree li.IfcRamp > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRamp);
+  mask-image: url(#icon-ifc-IfcRamp);
 }
 
 ul.tree li.IfcRampFlight > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRamp);
+  mask-image: url(#icon-ifc-IfcRamp);
 }
 
 ul.tree li.IfcRoof > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcRoof);
+  mask-image: url(#icon-ifc-IfcRoof);
 }
 
 ul.tree li.IfcSite > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcSite);
+  mask-image: url(#icon-ifc-IfcSite);
 }
 
 ul.tree li.IfcSlab > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcSlab);
+  mask-image: url(#icon-ifc-IfcSlab);
 }
 
 ul.tree li.IfcSpace > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcSpace);
+  mask-image: url(#icon-ifc-IfcSpace);
 }
 
 ul.tree li.IfcStair > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcStair);
+  mask-image: url(#icon-ifc-IfcStair);
 }
 
 ul.tree li.IfcStairFlight > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcStairFlight);
+  mask-image: url(#icon-ifc-IfcStairFlight);
 }
 
 ul.tree li.IfcType > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcType);
+  mask-image: url(#icon-ifc-IfcType);
 }
 
 ul.tree li.IfcWall > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcWall);
+  mask-image: url(#icon-ifc-IfcWall);
 }
 
 ul.tree li.IfcWallStandardCase > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcWallStandardCase);
+  mask-image: url(#icon-ifc-IfcWallStandardCase);
 }
 
 ul.tree li.IfcWindow > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcWindow);
+  mask-image: url(#icon-ifc-IfcWindow);
 }
 
 ul.tree li.IfcLayer > div::before
 {
-  mask-image: url(../icons/ifc.svg#IfcLayer);
+  mask-image: url(#icon-ifc-IfcLayer);
 }
 
 

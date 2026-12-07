@@ -18,37 +18,37 @@
 
 .ifc-inspector-panel .tree li.object > div::before
 {
-  mask-image: url(../icons/inspector.svg#object);
+  mask-image: url(#icon-ifcinspector-object);
 }
 
 .ifc-inspector-panel .tree li.array > div::before
 {
-  mask-image: url(../icons/inspector.svg#array);
+  mask-image: url(#icon-ifcinspector-array);
 }
 
 .ifc-inspector-panel .tree li.constant > div::before
 {
-  mask-image: url(../icons/inspector.svg#constant);
+  mask-image: url(#icon-ifcinspector-constant);
 }
 
 .ifc-inspector-panel .tree li.enumeration > div::before
 {
-  mask-image: url(../icons/inspector.svg#enumeration);
+  mask-image: url(#icon-ifcinspector-enumeration);
 }
 
 .ifc-inspector-panel .tree li.select > div::before
 {
-  mask-image: url(../icons/inspector.svg#select);
+  mask-image: url(#icon-ifcinspector-select);
 }
 
 .ifc-inspector-panel .tree li.previous > div::before
 {
-  mask-image: url(../icons/inspector.svg#previous-block);
+  mask-image: url(#icon-ifcinspector-previous-block);
 }
 
 .ifc-inspector-panel .tree li.next > div::before
 {
-  mask-image: url(../icons/inspector.svg#next-block);
+  mask-image: url(#icon-ifcinspector-next-block);
 }
 
 .ifc-inspector-panel .tree li.inverse > div
@@ -77,22 +77,22 @@
 
 .bim-delta-panel .tree li.delta > div::before
 {
-  mask-image: url(../icons/delta.svg#delta);
+  mask-image: url(#icon-delta-delta);
 }
 
 .bim-delta-panel .tree li.changed > div::before
 {
-  mask-image: url(../icons/delta.svg#changed);
+  mask-image: url(#icon-delta-changed);
 }
 
 .bim-delta-panel .tree li.added > div::before
 {
-  mask-image: url(../icons/delta.svg#added);
+  mask-image: url(#icon-delta-added);
   background-color: var(--info-color);
 }
 
 .bim-delta-panel .tree li.removed > div::before
 {
-  mask-image: url(../icons/delta.svg#removed);
+  mask-image: url(#icon-delta-removed);
   background-color: var(--danger-color);
 }

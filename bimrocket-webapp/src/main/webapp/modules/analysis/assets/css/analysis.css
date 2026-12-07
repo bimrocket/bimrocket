@@ -30,25 +30,25 @@
 
 .report-panel .tree li.info > div::before
 {
-  mask-image: url(../icons/report.svg#info);
+  mask-image: url(#icon-report-info);
   background-color: var(--info-color);
 }
 
 .report-panel .tree li.ok > div::before
 {
-  mask-image: url(../icons/report.svg#ok);
+  mask-image: url(#icon-report-ok);
   background-color: var(--ok-color);
 }
 
 .report-panel .tree li.warn > div::before
 {
-  mask-image: url(../icons/report.svg#warn);
+  mask-image: url(#icon-report-warn);
   background-color: var(--warn-color);
 }
 
 .report-panel .tree li.error > div::before
 {
-  mask-image: url(../icons/report.svg#error);
+  mask-image: url(#icon-report-error);
   background-color: var(--error-color);
 }
 

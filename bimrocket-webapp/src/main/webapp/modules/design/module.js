@@ -53,6 +53,7 @@ export function activate(application)
 {
   BundleManager.setBundle("design", "./i18n/design", import.meta);
   IconManager.setSprite("design", "./assets/icons/misc.svg", import.meta);
+  IconManager.setSprite("geometry", "./assets/icons/geometry.svg", import.meta);
   CSSManager.setCSS("design", "./assets/css/design.css", import.meta);
 
   // create tools

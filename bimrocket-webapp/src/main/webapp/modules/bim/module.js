@@ -38,6 +38,11 @@ export function activate(application)
 {
   BundleManager.setBundle("bim", "./i18n/bim", import.meta);
   IconManager.setSprite("bim", "./assets/icons/misc.svg", import.meta);
+  IconManager.setSprite("bsdd", "./assets/icons/bsdd.svg", import.meta);
+  IconManager.setSprite("delta", "./assets/icons/delta.svg", import.meta);
+  IconManager.setSprite("ifc", "./assets/icons/ifc.svg", import.meta);
+  IconManager.setSprite("ifcinspector", "./assets/icons/ifcinspector.svg", import.meta);
+
   CSSManager.setCSS("bim", "./assets/css/bim.css", import.meta);
   CSSManager.setCSS("adminpanel", "./assets/css/adminpanel.css", import.meta);
   CSSManager.setCSS("bcfpanel", "./assets/css/bcfpanel.css", import.meta);

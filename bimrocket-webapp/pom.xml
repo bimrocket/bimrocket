@@ -149,7 +149,7 @@
             <configuration>
               <mainClass>org.bimrocket.util.SvgSpriteGenerator</mainClass>
               <arguments>
-                <argument>-stack</argument>
+                <argument>-mask</argument>
                 <!-- menu -->
                 <argument>${basedir}/src/main/webapp/platform/assets/icons/menu</argument>
                 <argument>${basedir}/target/bimrocket/platform/assets/icons/menu.svg</argument>
@@ -178,8 +178,8 @@
                 <argument>${basedir}/src/main/webapp/modules/bim/assets/icons/bsdd</argument>
                 <argument>${basedir}/target/bimrocket/modules/bim/assets/icons/bsdd.svg</argument>
                 <!-- ifc-inspector -->
-                <argument>${basedir}/src/main/webapp/modules/bim/assets/icons/inspector</argument>
-                <argument>${basedir}/target/bimrocket/modules/bim/assets/icons/inspector.svg</argument>
+                <argument>${basedir}/src/main/webapp/modules/bim/assets/icons/ifcinspector</argument>
+                <argument>${basedir}/target/bimrocket/modules/bim/assets/icons/ifcinspector.svg</argument>
                 <!-- delta -->
                 <argument>${basedir}/src/main/webapp/modules/bim/assets/icons/delta</argument>
                 <argument>${basedir}/target/bimrocket/modules/bim/assets/icons/delta.svg</argument>

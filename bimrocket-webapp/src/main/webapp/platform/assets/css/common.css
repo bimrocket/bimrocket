@@ -571,7 +571,7 @@ button.tag-remove:before
 {
   content: "";
   background-color: var(--accent-text-color);
-  mask-image: url(../icons/misc/close.svg);
+  mask-image: url(#icon-menu-close);
   mask-position: center center;
   mask-repeat: no-repeat;
   mask-size: 10px 10px;

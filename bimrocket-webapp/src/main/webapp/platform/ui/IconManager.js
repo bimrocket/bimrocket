@@ -154,9 +154,9 @@ class Sprite
       throw new Error(`Resource '${url}' is not a svg sprite`);
     }
 
-    svg.querySelectorAll("symbol[id]").forEach(symbol =>
+    svg.querySelectorAll("symbol[id],mask[id]").forEach(element =>
     {
-      symbol.id = `icon-${this.name}-${symbol.id}`;
+      element.id = `icon-${this.name}-${element.id}`;
     });
 
     let spritesElem = document.getElementById("sprites");
@@ -164,7 +164,10 @@ class Sprite
     {
       spritesElem = document.createElement("div");
       spritesElem.id = "sprites";
-      spritesElem.style.display = "none";
+      spritesElem.setAttribute("aria-hidden", "true");
+      spritesElem.setAttribute("focusable", "false");
+      spritesElem.style.cssText =
+        "position:absolute;width:0;height:0;overflow:hidden";
       document.body.prepend(spritesElem);
     }
 

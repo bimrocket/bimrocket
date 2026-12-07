@@ -51,7 +51,6 @@
        visible="true"
        enabled="true"
        snapvisiblegridlinesonly="true" /></sodipodi:namedview><g
-     id="camera"
      transform="translate(0,32)" /><path
      style="fill:none;stroke:#4d4d4d;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
      d="m 22,10 -7,8 H 10 L 6,22 V 58 H 58 V 22 l -4,-4 h -5 l -7,-8 z"

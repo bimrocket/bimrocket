@@ -29,6 +29,7 @@ export function activate(application)
 {
   BundleManager.setBundle("analysis", "./i18n/analysis", import.meta);
   IconManager.setSprite("analysis", "./assets/icons/misc.svg", import.meta);
+  IconManager.setSprite("report", "./assets/icons/report.svg", import.meta);
   CSSManager.setCSS("analysis", "./assets/css/analysis.css", import.meta);
 
   // register formats

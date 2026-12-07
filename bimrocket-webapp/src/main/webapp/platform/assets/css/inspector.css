@@ -118,7 +118,7 @@ ul.inspector li.section > div::after
   mask-repeat: no-repeat;
   mask-size: 20px 20px;
   mask-position: center center;
-  mask-image: url(../icons/inspector.svg#chevron);
+  mask-image: url(#icon-inspector-chevron);
   width: 20px;
   height: 20px;
   display: block;
@@ -189,47 +189,47 @@ div.inspector-toolbar > div
 
 .inspector-properties .tabbed-pane .header > div.object::before
 {
-  mask-image: url(../icons/inspector.svg#object_tab);
+  mask-image: url(#icon-inspector-object_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.geometry::before
 {
-  mask-image: url(../icons/inspector.svg#geometry_tab);
+  mask-image: url(#icon-inspector-geometry_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.material::before
 {
-  mask-image: url(../icons/inspector.svg#material_tab);
+  mask-image: url(#icon-inspector-material_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.builder::before
 {
-  mask-image: url(../icons/inspector.svg#builder_tab);
+  mask-image: url(#icon-inspector-builder_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.userdata::before
 {
-  mask-image: url(../icons/inspector.svg#userdata_tab);
+  mask-image: url(#icon-inspector-userdata_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.formulas::before
 {
-  mask-image: url(../icons/inspector.svg#formula_tab);
+  mask-image: url(#icon-inspector-formula_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.controllers::before
 {
-  mask-image: url(../icons/inspector.svg#controllers_tab);
+  mask-image: url(#icon-inspector-controllers_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.featured::before
 {
-  mask-image: url(../icons/inspector.svg#featured_tab);
+  mask-image: url(#icon-inspector-featured_tab);
 }
 
 .inspector-properties .tabbed-pane .header > div.links::before
 {
-  mask-image: url(../icons/inspector.svg#links_tab);
+  mask-image: url(#icon-inspector-links_tab);
 }
 
 ul.inspector li.property
@@ -318,57 +318,57 @@ ul.inspector li.property::before
   mask-repeat: no-repeat;
   mask-position: center center;
   mask-size: 20px;
-  mask-image: url(../icons/inspector.svg#default);
+  mask-image: url(#icon-inspector-default);
   background-color: var(--text-color);
   flex-shrink: 0;
 }
 
 ul.inspector li.property.string::before
 {
-  mask-image: url(../icons/inspector.svg#string);
+  mask-image: url(#icon-inspector-string);
   background-color: var(--string-color);
 }
 
 ul.inspector li.property.number::before
 {
-  mask-image: url(../icons/inspector.svg#number);
+  mask-image: url(#icon-inspector-number);
   background-color: var(--number-color);
 }
 
 ul.inspector li.property.boolean::before
 {
-  mask-image: url(../icons/inspector.svg#boolean);
+  mask-image: url(#icon-inspector-boolean);
   background-color: var(--boolean-color);
 }
 
 ul.inspector li.property.vector::before
 {
-  mask-image: url(../icons/inspector.svg#vector);
+  mask-image: url(#icon-inspector-vector);
 }
 
 ul.inspector li.property.euler::before
 {
-  mask-image: url(../icons/inspector.svg#euler);
+  mask-image: url(#icon-inspector-euler);
 }
 
 ul.inspector li.property.color::before
 {
-  mask-image: url(../icons/inspector.svg#color);
+  mask-image: url(#icon-inspector-color);
 }
 
 ul.inspector li.property.array::before
 {
-  mask-image: url(../icons/inspector.svg#array);
+  mask-image: url(#icon-inspector-array);
 }
 
 ul.inspector li.property.formula::before
 {
-  mask-image: url(../icons/inspector.svg#formula);
+  mask-image: url(#icon-inspector-formula);
 }
 
 ul.inspector li.property.texture::before
 {
-  mask-image: url(../icons/inspector.svg#texture);
+  mask-image: url(#icon-inspector-texture);
 }
 
 ul.inspector li.property.color > div span.value
@@ -415,15 +415,6 @@ div.inspector-info
   margin-left: 4px;
   text-align: left;
 }
-
-/*ul.inspector-list
-{
-  margin-top: 4px;
-  margin-left: 4px;
-  padding-left:0;
-  text-align: left;
-  list-style-type:none;
-}*/
 
 @keyframes controller_running
 {

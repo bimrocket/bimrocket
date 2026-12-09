@@ -27,7 +27,7 @@ From the `/docker` directory, build images and deploy the containers:
 
 ### Deployment in MongoDB
 [Link](https://www.mongodb.com/)
-**Version:** *8.0.13*
+**Version:** *8.0.17*
 
 **MongoDB** is a widely used *NoSQL* document-oriented database designed for scalability, performance, and ease of development. It stores data in flexible *JSON-like* documents, making it ideal for modern applications that require dynamic schemas and rapid iteration.
 

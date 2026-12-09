@@ -25,7 +25,7 @@ services:
       - bimrocket_network
  
   mongodb:
-    image: mongo:8.0.13
+    image: mongo:8.0.17
     container_name: mongodb
     restart: always
     ports:

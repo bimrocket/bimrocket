@@ -13,8 +13,8 @@ class OutlinerTool extends Tool
   {
     super(application);
     this.name = "outliner";
-    this.label = "tool.outliner.label";
-    this.help = "tool.outliner.help";
+    this.label = "base|tool.outliner.label";
+    this.help = "base|tool.outliner.help";
     this.className = "outliner";
     this.iconName = "outliner";
 

@@ -339,14 +339,11 @@ class Panel
   {
     if (position !== this._position)
     {
+      this._activation = Date.now();
       this._position = position;
-      if (this.visible)
-      {
-        this.panelManager?.updateLayout();
-      }
+      this.panelManager?.updateLayout();
     }
   }
-
 
   /**
    * Indicates whether this panel is collapsed.
@@ -647,8 +644,7 @@ class PanelManager
 
     this._panels = []; // all panels
     this._resizers = {};
-    this._resizers.left = new HorizontalResizer(this, "left");
-    this._resizers.right = new HorizontalResizer(this, "right");
+    this._sideButtons = {};
     this._panelMap = new Map(); // panels with id
     this._panelCount = {};
     this._listeners =
@@ -662,31 +658,29 @@ class PanelManager
 
     window.addEventListener("resize", event => this.updateLayout(), false);
 
-    this.leftButton = document.createElement("button");
-    this.leftButton.className = "panel-expander left hidden";
-    this.container.appendChild(this.leftButton);
-    Controls.addIcon(this.leftButton, "chevron-right", "icon");
-    this.leftButton.addEventListener("click", event =>
+    const createSideButton = (position) =>
     {
-      event.preventDefault();
-      this._resizers.left.width = Panel.DEFAULT_WIDTH;
-      this._resizers.right.fixCollision();
-      this._resizers.left.saveWidth();
-      this._resizers.right.saveWidth();
-    });
+      const button = document.createElement("button");
+      button.className = "panel-expander hidden " + position;
+      this.container.appendChild(button);
+      const iconName = position === "left" ? "chevron-right" : "chevron-left";
+      Controls.addIcon(button, iconName, "icon");
+      button.addEventListener("click", event =>
+      {
+        event.preventDefault();
+        if (position === "left")
+          this.setColumns("left", "v", "right", "=");
+        else
+          this.setColumns("right", "v", "left", "=");
+      });
+      return button;
+    };
 
-    this.rightButton = document.createElement("button");
-    this.rightButton.className = "panel-expander right hidden";
-    this.container.appendChild(this.rightButton);
-    Controls.addIcon(this.rightButton, "chevron-left", "icon");
-    this.rightButton.addEventListener("click", event =>
-    {
-      event.preventDefault();
-      this._resizers.right.width = Panel.DEFAULT_WIDTH;
-      this._resizers.left.fixCollision();
-      this._resizers.left.saveWidth();
-      this._resizers.right.saveWidth();
-    });
+    this._resizers.left = new HorizontalResizer(this, "left");
+    this._resizers.right = new HorizontalResizer(this, "right");
+
+    this._sideButtons.left = createSideButton("left");
+    this._sideButtons.right = createSideButton("right");
   }
 
   addPanel(panel)
@@ -711,7 +705,7 @@ class PanelManager
     {
       panel.panelManager = null;
       this._panels.splice(index, 1);
-      this.container.removeChild(panel.element);
+      panel.element.remove();
       if (panel.id)
       {
         this._panelMap.delete(panel.id);
@@ -743,7 +737,7 @@ class PanelManager
     }
   }
 
-  getPanels(position = null, activated = null)
+  getPanels(position = null, activated = null, minimized = null)
   {
     const selection = [];
 
@@ -753,13 +747,14 @@ class PanelManager
       {
         if (activated === null || panel.activated === activated)
         {
+          if (minimized === null || panel.minimized === minimized)
+          {
+            selection.push(panel);
+          }
+
           if (panel.minimized)
           {
             panel.element.classList.add("collapsed");
-          }
-          else
-          {
-            selection.push(panel);
           }
         }
       }
@@ -767,6 +762,11 @@ class PanelManager
     return selection;
   }
 
+  /**
+   * Updates the panel layout.
+   *
+   * Fires a "layout" event to the registered listeners.
+   */
   updateLayout()
   {
     const container = this.container;
@@ -792,23 +792,39 @@ class PanelManager
       this._resizers.left.enabled = false;
       this._resizers.right.enabled = false;
 
-      let panels = this.getPanels(null, true);
+      let panels = this.getPanels(null, true, false);
       this.layoutElements(panels, null, containerHeight);
     }
     else
     {
-      this._resizers.left.enabled = true;
-      this._resizers.right.enabled = true;
-
       let positions = Panel.POSITIONS;
       for (let position of positions)
       {
-        let panels = this.getPanels(position, true);
+        let panels = this.getPanels(position, true, false);
         this._panelCount[position] = panels.length;
+
+        const resizer = this._resizers[position];
+        if (resizer)
+        {
+          resizer.enabled = true;
+
+          if (resizer.width < Panel.MIN_WIDTH + this.margin)
+          {
+            resizer.width = 0;
+          }
+
+          if (resizer.width === 0 && panels.length > 0)
+          {
+            this._sideButtons[position].classList.remove("hidden");
+          }
+          else
+          {
+            this._sideButtons[position].classList.add("hidden");
+          }
+        }
 
         let maxBottom = this.layoutElements(panels, position, containerHeight);
 
-        let resizer = this._resizers[position];
         if (resizer)
         {
           resizer.height = maxBottom - this.bottom;
@@ -828,26 +844,6 @@ class PanelManager
     let rightWidth = this._resizers.right.width;
 
     if (panels.length === 0) return bottom;
-
-    if (leftWidth < Panel.MIN_WIDTH + margin)
-    {
-      leftWidth = 0;
-      this.leftButton.classList.remove("hidden");
-    }
-    else
-    {
-      this.leftButton.classList.add("hidden");
-    }
-
-    if (rightWidth < Panel.MIN_WIDTH + margin)
-    {
-      rightWidth = 0;
-      this.rightButton.classList.remove("hidden");
-    }
-    else
-    {
-      this.rightButton.classList.add("hidden");
-    }
 
     let remainingHeight = height;
 
@@ -972,6 +968,11 @@ class PanelManager
     return bottom;
   }
 
+  /**
+   * Gets the current margin between adjacent panels.
+   *
+   * @returns {number}
+   */
   getMargin()
   {
     if (this.margin >= 0) return this.margin;
@@ -980,16 +981,52 @@ class PanelManager
        .getPropertyValue("--panel-margin"));
   }
 
+  /**
+   * Gets the current width of the left column.
+   *
+   * @returns {number} the width of the column
+   */
   getLeft()
   {
     return this._resizers.left.width;
   }
 
+  /**
+   * Gets the current width of the right column.
+   *
+   * @returns {number} the width of the column
+   */
   getRight()
   {
     return this._resizers.right.width;
   }
 
+  /**
+   * Gets the width the left panel had the last time it was visible.
+   *
+   * @returns {number} the width of the panel
+   */
+  getVisibleLeft()
+  {
+    return this._resizers.left.visibleWidth;
+  }
+
+  /**
+   * Gets the width the right panel had the last time it was visible.
+   *
+   * @returns {number} the width of the panel
+   */
+  getVisibleRight()
+  {
+    return this._resizers.right.visibleWidth;
+  }
+
+  /**
+   * Gets the top margin of the panel container.
+   * Panels are never positioned within this margin.
+   *
+   * @returns {number} the top margin in pixels
+   */
   getTop()
   {
     const application = this.application;
@@ -1003,6 +1040,12 @@ class PanelManager
     return top + margin;
   }
 
+  /**
+   * Gets the bottom margin of the panel container.
+   * Panels are never positioned within this margin.
+   *
+   * @returns {number} the bottom margin in pixels
+   */
   getBottom()
   {
     const toolBar = this.application.toolBar;
@@ -1012,6 +1055,160 @@ class PanelManager
       return this.application.toolBar.getClientRect().height + margin;
     }
     return 0;
+  }
+
+  /**
+   * Adjust the column widths according to the specified values.
+   *
+   * A value >= 0 is interpreted as the new column width in pixels
+   * A value in the range [0..1] is interpreted as the container width
+   *   multiplied by value
+   * A value in the range [-1..0] is interpreted as the remaining width
+   *   multiplied by -value
+   * If the value is "=", the current column width is applied
+   * If the value is "v", the current visible column width is applied
+   * If the value is "p", the remaining width is applied, multiplied by this
+   *   factor: column width divided by the sum of the widths of the side columns
+   * If the value is "!", the column visibility is inverted
+   *
+   * @param {string} column1 - the name of the first column
+   * @param {number|string} width1 - the width of the first column
+   * @param {string} column2 - the name of the second column
+   * @param {number|string} width2 - the width of the second column
+   *
+   * @example
+   * setColumns("left", 350, "right", 350) // sets the width of the left and
+   *   right columns to 350 pixels
+   * @example
+   * setColumns("left", 0.3, "right", 0.3) // sets the width of the left and
+   *   right columns to 30% of the container width
+   * @example
+   * setColumns("right", 400, "left", -0.25) // sets the right column to
+   *   400 pixels and 25% of the remaining width is assigned to the left column
+   * @example
+   * setColumns("left", 0, "right", "v") // hides the left column and shows
+   *   the right one
+   * @example
+   * setColumns("left", "!", "right", "=") // toggles the left column visibility
+   * @example
+   * setColumns("center", 0.5, "left", 400) // the center column takes 50% of
+   *   the container width and assigns 400 pixels to the left column
+   * @example
+   * setColumns("center", "!", "left", "p") // Toggles the visibility of the
+   *   center column, while maintaining the proportions of the side columns
+   */
+  setColumns(column1, width1, column2, width2)
+  {
+    if (this.isMobileScreen) return;
+
+    if (column1 === column2) throw "column1 must be different to column2";
+    if (!Panel.POSITIONS.includes(column1)) throw "Invalid column1: " + column1;
+    if (!Panel.POSITIONS.includes(column2)) throw "Invalid column2: " + column2;
+
+    const container = this.container;
+    const containerWidth = container.clientWidth;
+    const margin = this.getMargin();
+    const leftWidth = this.getLeft();
+    const rightWidth = this.getRight();
+    const leftRightWidth = leftWidth + rightWidth;
+    const centerWidth = containerWidth - leftRightWidth - margin;
+
+    let leftAssigned = false;
+    let rightAssigned = false;
+    let remainingWidth = containerWidth - margin;
+
+    const applyFactor = (value) =>
+    {
+      if (value > 0 && value <= 1) // containerWidth factor
+      {
+        return value * containerWidth;
+      }
+      else if (value >= -1 && value < 0) // remainingWidth factor
+      {
+        return -value * remainingWidth;
+      }
+      else if (value < 0)
+      {
+        return 0;
+      }
+      return value;
+    };
+
+    const applyWidth = (column, value) =>
+    {
+      const resizer = this._resizers[column];
+      if (resizer)
+      {
+        if (value === "=")
+        {
+          value = resizer.width;
+        }
+        else if (value === "v")
+        {
+          value = resizer.visibleWidth;
+        }
+        else if (value === "p")
+        {
+          value = leftRightWidth > 0 ?
+            remainingWidth * resizer.width / leftRightWidth : 0;
+        }
+        else if (value === "!")
+        {
+          value = resizer.isColumnVisible() ? 0 : resizer.visibleWidth;
+        }
+        else if (typeof value === "number")
+        {
+          value = applyFactor(value);
+        }
+        else
+        {
+          value = 0;
+        }
+        resizer.width = Math.min(value, remainingWidth);
+        remainingWidth -= resizer.width;
+        if (column === "left") leftAssigned = true;
+        else if (column === "right") rightAssigned = true;
+      }
+      else // center column
+      {
+        if (value === "=")
+        {
+          value = centerWidth;
+        }
+        else if (value === "v")
+        {
+          value = 0.5 * containerWidth;
+        }
+        else if (value === "!")
+        {
+          value = centerWidth > Panel.MIN_WIDTH ? 0 : 0.5 * containerWidth;
+        }
+        else if (typeof value === "number")
+        {
+          value = applyFactor(value);
+        }
+        else
+        {
+          value = 0;
+        }
+        remainingWidth -= value;
+        if (remainingWidth < 0) remainingWidth = 0;
+      }
+    };
+
+    applyWidth(column1, width1);
+    applyWidth(column2, width2);
+    if (!leftAssigned) applyWidth("left", -1);
+    else if (!rightAssigned) applyWidth("right", -1);
+
+    this.saveResizers();
+    this.updateLayout();
+  }
+
+  saveResizers()
+  {
+    this._resizers.left.save();
+    this._resizers.right.save();
   }
 
   notifyChange(type, panel)
@@ -1036,6 +1233,7 @@ class HorizontalResizer
     this.side = side;
     this.height = 0;
     this.width = 0;
+    this.visibleWidth = 0;
     this._resizing = false;
 
     this.element = document.createElement("div");
@@ -1046,6 +1244,7 @@ class HorizontalResizer
     container.appendChild(element);
 
     this.restoreWidth();
+    this.restoreVisibleWidth();
     this.updateBar();
 
     let positionX = 0;
@@ -1072,7 +1271,8 @@ class HorizontalResizer
     const end = event =>
     {
       this._resizing = false;
-      this.saveWidth();
+
+      panelManager.saveResizers();
 
       element.removeEventListener("pointermove", move, false);
       element.removeEventListener("pointerup", end, false);
@@ -1094,14 +1294,15 @@ class HorizontalResizer
   {
     const panelManager = this.panelManager;
     const clientWidth = panelManager.container.clientWidth;
+    const margin = panelManager.getMargin();
 
     if (this.side === "left")
     {
-      let maxWidth =
-        clientWidth - panelManager.getRight() - panelManager.getMargin();
+      let maxWidth = clientWidth - panelManager.getRight() - margin;
       if (width > maxWidth)
       {
-        width = maxWidth;
+        if (width > clientWidth - margin) width = clientWidth - margin;
+        panelManager._resizers.right.width = clientWidth - width - margin;
       }
       else if (width < Panel.MIN_WIDTH)
       {
@@ -1110,11 +1311,11 @@ class HorizontalResizer
     }
     else
     {
-      let maxWidth =
-        clientWidth - panelManager.getLeft() - panelManager.getMargin();
+      let maxWidth = clientWidth - panelManager.getLeft() - margin;
       if (width > maxWidth)
       {
-        width = maxWidth;
+        if (width > clientWidth - margin) width = clientWidth - margin;
+        panelManager._resizers.left.width = clientWidth - width - margin;
       }
       else if (width < Panel.MIN_WIDTH)
       {
@@ -1132,6 +1333,11 @@ class HorizontalResizer
     this.element.style.bottom = this.panelManager.bottom + "px";
   }
 
+  isColumnVisible()
+  {
+    return this.width > Panel.MIN_WIDTH;
+  }
+
   get enabled()
   {
     return this.element.style.display === "";
@@ -1142,18 +1348,48 @@ class HorizontalResizer
     this.element.style.display = enabled ? "" : "none";
   }
 
+  save()
+  {
+    this.saveWidth();
+    if (this.isColumnVisible())
+    {
+      this.saveVisibleWidth();
+    }
+  }
+
   restoreWidth()
   {
-    const application = this.panelManager.application;
-    let value = application.setup.getItem("resizer." + this.side);
-    let intValue = value === null ? Panel.DEFAULT_WIDTH : parseInt(value);
-    this.width = intValue;
+    const setup = this.panelManager.application.setup;
+
+    let value = setup.getItem("resizer." + this.side + ".width");
+    let intValue = parseInt(value);
+    this.width = Number.isFinite(intValue) ?
+      intValue : Panel.DEFAULT_WIDTH;
   }
 
   saveWidth()
   {
-    const application = this.panelManager.application;
-    application.setup.setItem("resizer." + this.side, Math.round(this.width));
+    const setup = this.panelManager.application.setup;
+
+    setup.setItem("resizer." + this.side + ".width", Math.round(this.width));
+  }
+
+  restoreVisibleWidth()
+  {
+    const setup = this.panelManager.application.setup;
+
+    let value = setup.getItem("resizer." + this.side + ".visibleWidth");
+    let intValue = parseInt(value);
+    this.visibleWidth = Number.isFinite(intValue) ?
+      Math.max(intValue, Panel.MIN_WIDTH) : Panel.DEFAULT_WIDTH;
+  }
+
+  saveVisibleWidth()
+  {
+    const setup = this.panelManager.application.setup;
+    this.visibleWidth = this.width;
+    setup.setItem("resizer." + this.side + ".visibleWidth",
+      Math.round(this.visibleWidth));
   }
 }
 

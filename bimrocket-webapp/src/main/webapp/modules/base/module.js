@@ -24,6 +24,8 @@ import { OpenURLTool } from "./tools/OpenURLTool.js";
 import { OpenLocalTool } from "./tools/OpenLocalTool.js";
 import { OrbitTool } from "./tools/OrbitTool.js";
 import { OutlinerTool } from "./tools/OutlinerTool.js";
+import { PanelStateTool } from "./tools/PanelStateTool.js";
+import { PanelLayoutTool } from "./tools/PanelLayoutTool.js";
 import { PasteTool } from "./tools/PasteTool.js";
 import { PrintTool } from "./tools/PrintTool.js";
 import { RemoveTool } from "./tools/RemoveTool.js";
@@ -86,6 +88,7 @@ import { BundleManager } from "platform/i18n/BundleManager.js";
 import { IconManager } from "platform/ui/IconManager.js";
 import { CSSManager } from "platform/ui/CSSManager.js";
 import { Controls } from "platform/ui/Controls.js";
+import { Panel } from "platform/ui/panel/Panel.js";
 import { Environment } from "environment";
 
 import * as THREE from "three";
@@ -415,6 +418,17 @@ export function activate(application)
       edgesVisible: false, facesVisible: false, iconName: "base|style-hidden" });
   const chatGPTTool = new ChatGPTTool(application);
 
+  const minimizePanelsTool = new PanelStateTool(application,
+    { name: "minimize_panels", label: "base|tool.minimize_panels.label",
+      action: "minimize", iconName: "base|panels-minimize" });
+  const restorePanelsTool = new PanelStateTool(application,
+    { name: "restore_panels", label: "base|tool.restore_panels.label",
+      action: "restore", iconName: "base|panels-restore" });
+  const closePanelsTool = new PanelStateTool(application,
+    { name: "close_panels", label: "base|tool.close_panels.label",
+      action: "deactivate", iconName: "base|panels-close" });
+
+  const defaultPanelLayoutTool = new PanelLayoutTool(application);
   const outlinerTool = new OutlinerTool(application);
   const inspectorTool = new InspectorTool(application);
   const statisticsTool = new StatisticsTool(application);
@@ -493,6 +507,11 @@ export function activate(application)
   selectMenu.addMenuItem(selectFacesTool);
 
   const panelsMenu = menuBar.addMenu("base|menu.panels");
+  panelsMenu.addMenuItem(minimizePanelsTool);
+  panelsMenu.addMenuItem(restorePanelsTool);
+  panelsMenu.addMenuItem(closePanelsTool);
+  panelsMenu.addMenuItem(defaultPanelLayoutTool);
+  panelsMenu.addSeparator();
   panelsMenu.addMenuItem(outlinerTool);
   panelsMenu.addMenuItem(inspectorTool);
   panelsMenu.addMenuItem(statisticsTool);

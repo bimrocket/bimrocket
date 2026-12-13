@@ -13,8 +13,8 @@ class InspectorTool extends Tool
   {
     super(application);
     this.name = "inspector";
-    this.label = "tool.inspector.label";
-    this.help = "tool.inspector.help";
+    this.label = "base|tool.inspector.label";
+    this.help = "base|tool.inspector.help";
     this.className = "inspector";
     this.iconName = "inspector";
 

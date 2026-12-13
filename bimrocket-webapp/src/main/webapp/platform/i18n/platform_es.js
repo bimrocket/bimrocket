@@ -187,6 +187,9 @@ export const translations =
   "option.share_download": "Descarga",
   "option.share_view": "Visualización",
 
+  "title.outliner": "Esquema",
+  "title.inspector": "Inspector",
+  "title.file_explorer": "Explorador de ficheros",
   "title.rename_file": "Renombrar fichero",
   "title.add_file_service": "Añadir servicio de ficheros",
   "title.edit_file_service": "Editar servicio de ficheros",

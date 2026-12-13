@@ -83,12 +83,6 @@ export const translations =
 
   "tool.center_selection.label": "Centra selecció",
 
-  "tool.outliner.label": "Esquema",
-  "tool.outliner.help": "Esquema",
-
-  "tool.inspector.label": "Inspector",
-  "tool.inspector.help": "Inspector",
-
   "action.open": "Obre",
   "action.add_service": "Afegeix servei",
   "action.edit_service": "Edita servei",
@@ -189,6 +183,9 @@ export const translations =
   "option.share_download": "Baixada",
   "option.share_view": "Visualització",
 
+  "title.outliner": "Esquema",
+  "title.inspector": "Inspector",
+  "title.file_explorer": "Explorador de fitxers",
   "title.rename_file": "Reanomena fitxer",
   "title.add_file_service": "Afegeix servei de fitxers",
   "title.edit_file_service": "Edita servei de fitxers",

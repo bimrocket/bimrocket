@@ -15,7 +15,7 @@ class Outliner extends Panel
   {
     super(application);
     this.id = "outliner";
-    this.title = "tool.outliner.label";
+    this.title = "title.outliner";
     this.iconName = "outliner";
     this.defaultHeight = 400;
     this.defaultMobileHeight = 200;

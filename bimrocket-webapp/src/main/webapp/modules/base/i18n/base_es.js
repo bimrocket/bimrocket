@@ -128,6 +128,12 @@ export const translations =
   "tool.select.label": "Seleccionar por punto",
   "tool.select.help": "Puntero: selección por punto",
 
+  "tool.outliner.label": "Esquema",
+  "tool.outliner.help": "Esquema",
+
+  "tool.inspector.label": "Inspector",
+  "tool.inspector.help": "Inspector",
+
   "tool.statistics.label": "Estadísticas",
   "tool.statistics.help": "Estadísticas",
 
@@ -152,6 +158,11 @@ export const translations =
   "tool.hide.label": "Ocultar",
 
   "tool.zoom_all.label": "Encuadrar todo",
+
+  "tool.minimize_panels.label": "Minimizar paneles",
+  "tool.restore_panels.label": "Restaurar paneles",
+  "tool.close_panels.label": "Cerrar paneles",
+  "tool.panel_layout.label": "Disposición inicial",
 
   "label.chatgpt_setup": "Configuración (JSON):",
 

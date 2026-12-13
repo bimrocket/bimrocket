@@ -81,12 +81,6 @@ export const translations =
   "units.yd": "yards",
   "units.mi": "miles",
 
-  "tool.outliner.label": "Outliner",
-  "tool.outliner.help": "Outliner",
-
-  "tool.inspector.label": "Inspector",
-  "tool.inspector.help": "Inspector",
-
   "action.open": "Open",
   "action.add_service": "Add service",
   "action.edit_service": "Edit service",
@@ -187,6 +181,9 @@ export const translations =
   "option.share_download": "Download",
   "option.share_view": "View",
 
+  "title.outliner": "Outliner",
+  "title.inspector": "Inspector",
+  "title.file_explorer": "File explorer",
   "title.rename_file": "Rename file",
   "title.add_file_service": "Add file service",
   "title.edit_file_service": "Edit file service",

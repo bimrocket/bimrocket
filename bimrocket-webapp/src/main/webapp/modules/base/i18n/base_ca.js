@@ -128,6 +128,12 @@ export const translations =
   "tool.select.label": "Selecciona per punt",
   "tool.select.help": "Punter: selecció per punt",
 
+  "tool.outliner.label": "Esquema",
+  "tool.outliner.help": "Esquema",
+
+  "tool.inspector.label": "Inspector",
+  "tool.inspector.help": "Inspector",
+
   "tool.statistics.label": "Estadístiques",
   "tool.statistics.help": "Estadístiques",
 
@@ -151,7 +157,12 @@ export const translations =
 
   "tool.hide.label": "Oculta",
 
-  "tool.zoom_all.label": "Enquadra tot",
+  "tool.zoom_all.label": "Encabir tot",
+
+  "tool.minimize_panels.label": "Minimitza panells",
+  "tool.restore_panels.label": "Restaura panells",
+  "tool.close_panels.label": "Tanca panells",
+  "tool.panel_layout.label": "Disposició inicial",
 
   "label.chatgpt_setup": "Configuració (JSON):",
 

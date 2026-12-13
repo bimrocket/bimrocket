@@ -38,7 +38,7 @@ class Inspector extends Panel
   {
     super(application);
     this.id = "inspector";
-    this.title = "tool.inspector.label";
+    this.title = "title.inspector";
     this.iconName = "inspector";
     this.defaultHeight = 400;
     this.defaultMobileHeight = 200;

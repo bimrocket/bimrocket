@@ -25,13 +25,14 @@ function extent3857(z, x, y)
 
 class WMSProvider extends MapProvider
 {
-  constructor(baseUrl = "", layers = "", format = "image/png", transparent = true)
+  constructor(baseUrl = "", layers = "", format = "image/png", transparent = true, styles = "")
   {
     super();
     this.baseUrl = baseUrl;
     this.layers = layers;
     this.format = format;
     this.transparent = transparent;
+    this.styles = styles;
     this.tileSize = 256;
     this.minZoom = 0;
     this.maxZoom = 19;
@@ -71,7 +72,7 @@ class WMSProvider extends MapProvider
       url.searchParams.set("VERSION", "1.1.1");
       url.searchParams.set("REQUEST", "GetMap");
       url.searchParams.set("LAYERS", this.layers);
-      url.searchParams.set("STYLES", "");
+      url.searchParams.set("STYLES", this.styles || "");
       url.searchParams.set("SRS", SRS);
       url.searchParams.set("BBOX", `${minx},${miny},${maxx},${maxy}`);
       url.searchParams.set("WIDTH", this.tileSize);

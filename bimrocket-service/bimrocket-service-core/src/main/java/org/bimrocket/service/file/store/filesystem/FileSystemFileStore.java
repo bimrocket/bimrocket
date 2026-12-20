@@ -67,7 +67,7 @@ public class FileSystemFileStore implements FileStore
 {
   static final String BASE = "services.file.store.filesystem.";
 
-  File baseDir;
+  private File baseDir;
 
   @PostConstruct
   public void init()
@@ -322,6 +322,10 @@ public class FileSystemFileStore implements FileStore
 
   File getFile(Path path)
   {
+    /* 
+      path.toString() is always a pathname (/aaa/bbb/ccc) without dot segments,
+      so the returned File always stays under the baseDir
+    */
     return new File(baseDir, path.toString());
   }
 

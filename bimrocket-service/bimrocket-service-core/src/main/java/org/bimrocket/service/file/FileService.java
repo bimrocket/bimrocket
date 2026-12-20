@@ -1,7 +1,7 @@
 /*
  * BIMROCKET
  *
- * Copyright (C) 2021-2025, Ajuntament de Sant Feliu de Llobregat
+ * Copyright (C) 2021-2026, Ajuntament de Sant Feliu de Llobregat
  *
  * This program is licensed and may be used, modified and redistributed under
  * the terms of the European Public License (EUPL), either version 1.1 or (at
@@ -122,6 +122,7 @@ public class FileService
     if (acl == null)
     {
       MutableACL macl = new MutableACL();
+      macl.grant(AUTHENTICATED_ROLE, READ);
       macl.grant(AUTHENTICATED_ROLE, WRITE);
       store.setACL(rootPath, macl);
     }
@@ -157,12 +158,6 @@ public class FileService
     checkAccess(path, WRITE);
 
     Metadata metadata = store.makeCollection(path);
-
-    /* ACLs are no longer created automatically when creating a new directory.
-    MutableACL acl = new MutableACL();
-    acl.grant(securityService.getCurrentUser().getId(), List.of(READ, WRITE, READ_ACL, WRITE_ACL));
-    store.setACL(path, acl);
-    */
 
     return metadata;
   }
@@ -213,6 +208,8 @@ public class FileService
   {
     LOGGER.log(Level.FINE, "getProperties {0}", path);
 
+    checkAccess(path, READ);    
+    
     return store.getProperties(path, names);
   }
 
@@ -220,6 +217,8 @@ public class FileService
   {
     LOGGER.log(Level.FINE, "setProperties {0}", path);
 
+    checkAccess(path, WRITE);    
+    
     store.setProperties(path, properties);
   }
 

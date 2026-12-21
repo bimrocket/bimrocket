@@ -12,7 +12,7 @@ const ORIGIN_Y = 20037508.342789244;
 const WORLD_W = 20037508.342789244 * 2;
 const SRS = "EPSG:3857";
 
-function extent3857(z, x, y)
+export function extent3857(z, x, y)
 {
   const dim = 2 ** z;
   const size = WORLD_W / dim;
@@ -67,12 +67,16 @@ class WMSProvider extends MapProvider
         }
       }
 
+      const defaultStyles = this.layers
+        ? this.layers.split(",").filter(Boolean).map(() => "default").join(",")
+        : "";
+      
       const url = new URL(this.baseUrl);
       url.searchParams.set("SERVICE", "WMS");
       url.searchParams.set("VERSION", "1.1.1");
       url.searchParams.set("REQUEST", "GetMap");
       url.searchParams.set("LAYERS", this.layers);
-      url.searchParams.set("STYLES", this.styles || "");
+      url.searchParams.set("STYLES", this.styles || defaultStyles);
       url.searchParams.set("SRS", SRS);
       url.searchParams.set("BBOX", `${minx},${miny},${maxx},${maxy}`);
       url.searchParams.set("WIDTH", this.tileSize);

@@ -40,7 +40,7 @@ class MapViewDialog extends Dialog
         ["MapTilerProvider", "gis|option.map_view.maptiler"],
         ["OpenMapTilesProvider", "gis|option.map_view.openmaptiles"],
         ["WMSProvider", "gis|option.map_view.wms"],
-        ["WMTSProvider", "WMTS (X/Y/Z)"]
+        ["WMTSProvider", "gis|option.map_view.wmts"]
       ],
       "OpenStreetMapsProvider");
 
@@ -96,22 +96,36 @@ class MapViewDialog extends Dialog
     this.markRequired(this.serviceLayerElem);
 
     this.wmtsMatrixSetElem = Controls.addTextField(bodyElem, "map_viewWmtsMatrixSet",
-      "TileMatrixSet", "MON3857NW");
+      "gis|label.map_view.wmts_tile_matrix_set", "");
     this.wmtsMatrixSetElem.spellcheck = false;
     this.wmtsMatrixSetElem.parentNode.style.marginBottom = "6px";
     this.wmtsMatrixSetElem.parentNode.style.display = "none";
 
-    this.wmtsStyleElem = Controls.addTextField(bodyElem, "map_viewWmtsStyle",
-      "Style", "default");
-    this.wmtsStyleElem.spellcheck = false;
-    this.wmtsStyleElem.parentNode.style.marginBottom = "6px";
-    this.wmtsStyleElem.parentNode.style.display = "none";
-
     this.wmtsMatrixPrefixElem = Controls.addTextField(bodyElem, "map_viewWmtsMatrixPrefix",
-      "Matrix Prefix (opcional)", "");
+      "gis|label.map_view.wmts_matrix_prefix", "");
     this.wmtsMatrixPrefixElem.spellcheck = false;
     this.wmtsMatrixPrefixElem.parentNode.style.marginBottom = "6px";
     this.wmtsMatrixPrefixElem.parentNode.style.display = "none";
+
+    this.wmtsMinZoomElem = Controls.addTextField(bodyElem, "map_viewWmtsMinZoom",
+      "gis|label.map_view.zoom_min", "");
+    this.wmtsMinZoomElem.type = "number";
+    this.wmtsMinZoomElem.min = "0";
+    this.wmtsMinZoomElem.step = "1";
+    this.wmtsMinZoomElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMinZoomElem.parentNode.style.flexDirection = "column";
+    this.wmtsMinZoomElem.parentNode.style.width = "100%";
+    this.wmtsMinZoomElem.parentNode.style.display = "none";
+
+    this.wmtsMaxZoomElem = Controls.addTextField(bodyElem, "map_viewWmtsMaxZoom",
+      "gis|label.map_view.zoom_max", "");
+    this.wmtsMaxZoomElem.type = "number";
+    this.wmtsMaxZoomElem.min = "0";
+    this.wmtsMaxZoomElem.step = "1";
+    this.wmtsMaxZoomElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMaxZoomElem.parentNode.style.flexDirection = "column";
+    this.wmtsMaxZoomElem.parentNode.style.width = "100%";
+    this.wmtsMaxZoomElem.parentNode.style.display = "none";
 
     this.maxRequestsPerSecondElem = Controls.addTextField(bodyElem,
       "map_viewMaxRequestsPerSecond", "gis|label.map_view.max_requests_per_second", "20");
@@ -138,6 +152,10 @@ class MapViewDialog extends Dialog
       this.updateAcceptButtonState());
     this.serviceLayerElem.addEventListener("input", () =>
       this.updateAcceptButtonState());
+    this.wmtsMinZoomElem.addEventListener("input", () =>
+      this.updateAcceptButtonState());
+    this.wmtsMaxZoomElem.addEventListener("input", () =>
+      this.updateAcceptButtonState());
     this.updateProviderKeyVisibility();
     this.updateAcceptButtonState();
   }
@@ -162,8 +180,26 @@ class MapViewDialog extends Dialog
     {
       const urlValue = this.serviceUrlElem.value.trim();
       const layerValue = this.serviceLayerElem.value.trim();
-      this.acceptButton.disabled =
-        urlValue.length === 0 || layerValue.length === 0;
+      let isValid = urlValue.length > 0 && layerValue.length > 0;
+
+      if (provider === "WMTSProvider")
+      {
+        const minZoomValue = this.wmtsMinZoomElem.value.trim();
+        const maxZoomValue = this.wmtsMaxZoomElem.value.trim();
+
+        const hasMin = minZoomValue !== "";
+        const hasMax = maxZoomValue !== "";
+        const minZoom = Number(minZoomValue);
+        const maxZoom = Number(maxZoomValue);
+
+        const isMinValid = !hasMin || (this.wmtsMinZoomElem.validity.valid && Number.isInteger(minZoom) && minZoom >= 0);
+        const isMaxValid = !hasMax || (this.wmtsMaxZoomElem.validity.valid && Number.isInteger(maxZoom) && maxZoom >= 0);
+        const isRangeValid = !(hasMin && hasMax) || minZoom <= maxZoom;
+
+        isValid = isValid && isMinValid && isMaxValid && isRangeValid;
+      }
+
+      this.acceptButton.disabled = !isValid;
     }
     else
     {
@@ -211,13 +247,18 @@ class MapViewDialog extends Dialog
 
     if (provider === "WMTSProvider")
     {
+      const minZoom = this.wmtsMinZoomElem.value.trim();
+      const maxZoom = this.wmtsMaxZoomElem.value.trim();
+
       return {
         baseUrl: serviceUrl || "https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic/MON3857NW/{z}/{x}/{y}.png",
         layer: serviceLayer || "topografic",
         tileMatrixSet: this.wmtsMatrixSetElem.value.trim() || "MON3857NW",
-        style: this.wmtsStyleElem.value.trim() || "default",
+        style: "default",
         format: "image/png",
-        matrixPrefix: this.wmtsMatrixPrefixElem.value.trim() || ""
+        matrixPrefix: this.wmtsMatrixPrefixElem.value.trim() || "",
+        ...(minZoom === "" ? {} : { minZoom: Number(minZoom) }),
+        ...(maxZoom === "" ? {} : { maxZoom: Number(maxZoom) })
       };
     }
 
@@ -315,33 +356,27 @@ class MapViewDialog extends Dialog
     const urlLabel = this.serviceUrlElem.parentNode?.firstChild;
     const layerLabel = this.serviceLayerElem.parentNode?.firstChild;
 
-    if (isWMTS)
+    if (isOgcService)
     {
-      if (urlLabel) urlLabel.textContent = "URL WMTS";
-      if (layerLabel)
-      {
-        layerLabel.textContent = "Capa WMTS";
-        layerLabel.classList.add("required");
-      }
-    }
-    else if (isWMS)
-    {
+      const urlKey = isWMTS ? "gis|label.map_view.wmts_url" : "gis|label.map_view.wms_url";
+      const layerKey = isWMTS ? "gis|label.map_view.wmts_layer" : "gis|label.map_view.wms_layer";
       if (urlLabel)
       {
-        urlLabel.setAttribute("data-i18n", "gis|label.map_view.wms_url");
-        urlLabel.textContent = this.application.i18n.get("gis|label.map_view.wms_url") || "URL WMS";
+        urlLabel.setAttribute("data-i18n", urlKey);
+        urlLabel.textContent = this.application.i18n.get(urlKey);
       }
       if (layerLabel)
       {
-        layerLabel.setAttribute("data-i18n", "gis|label.map_view.wms_layer");
-        layerLabel.textContent = this.application.i18n.get("gis|label.map_view.wms_layer") || "Capa WMS";
+        layerLabel.setAttribute("data-i18n", layerKey);
+        layerLabel.textContent = this.application.i18n.get(layerKey);
         layerLabel.classList.add("required");
       }
     }
 
     this.wmtsMatrixSetElem.parentNode.style.display = isWMTS ? "block" : "none";
-    this.wmtsStyleElem.parentNode.style.display = isWMTS ? "block" : "none";
     this.wmtsMatrixPrefixElem.parentNode.style.display = isWMTS ? "block" : "none";
+    this.wmtsMinZoomElem.parentNode.style.display = isWMTS ? "flex" : "none";
+    this.wmtsMaxZoomElem.parentNode.style.display = isWMTS ? "flex" : "none";
 
     this.updateAcceptButtonState();
   }

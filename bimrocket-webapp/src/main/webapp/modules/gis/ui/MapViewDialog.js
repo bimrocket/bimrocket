@@ -39,7 +39,8 @@ class MapViewDialog extends Dialog
         ["HereMapsProvider", "gis|option.map_view.heremaps"],
         ["MapTilerProvider", "gis|option.map_view.maptiler"],
         ["OpenMapTilesProvider", "gis|option.map_view.openmaptiles"],
-        ["WMSProvider", "gis|option.map_view.wms"]
+        ["WMSProvider", "gis|option.map_view.wms"],
+        ["WMTSProvider", "gis|option.map_view.wmts"]
       ],
       "OpenStreetMapsProvider");
 
@@ -80,19 +81,51 @@ class MapViewDialog extends Dialog
     this.heightProviderKeyElem.parentNode.style.marginBottom = "6px";
     this.heightProviderKeyElem.parentNode.style.display = "none";
 
-    this.wmsUrlElem = Controls.addTextField(bodyElem, "map_viewWmsUrl",
+    this.serviceUrlElem = Controls.addTextField(bodyElem, "map_viewServiceUrl",
       "gis|label.map_view.wms_url", "");
-    this.wmsUrlElem.spellcheck = false;
-    this.wmsUrlElem.parentNode.style.marginBottom = "6px";
-    this.wmsUrlElem.parentNode.style.display = "none";
-    this.markRequired(this.wmsUrlElem);
+    this.serviceUrlElem.spellcheck = false;
+    this.serviceUrlElem.parentNode.style.marginBottom = "6px";
+    this.serviceUrlElem.parentNode.style.display = "none";
+    this.markRequired(this.serviceUrlElem);
 
-     this.wmsLayerElem = Controls.addTextField(bodyElem, "map_viewWmsLayer",
+    this.serviceLayerElem = Controls.addTextField(bodyElem, "map_viewServiceLayer",
       "gis|label.map_view.wms_layer", "");
-    this.wmsLayerElem.spellcheck = false;
-    this.wmsLayerElem.parentNode.style.marginBottom = "6px";
-    this.wmsLayerElem.parentNode.style.display = "none";
-    this.markRequired(this.wmsLayerElem);
+    this.serviceLayerElem.spellcheck = false;
+    this.serviceLayerElem.parentNode.style.marginBottom = "6px";
+    this.serviceLayerElem.parentNode.style.display = "none";
+    this.markRequired(this.serviceLayerElem);
+
+    this.wmtsMatrixSetElem = Controls.addTextField(bodyElem, "map_viewWmtsMatrixSet",
+      "gis|label.map_view.wmts_tile_matrix_set", "");
+    this.wmtsMatrixSetElem.spellcheck = false;
+    this.wmtsMatrixSetElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMatrixSetElem.parentNode.style.display = "none";
+
+    this.wmtsMatrixPrefixElem = Controls.addTextField(bodyElem, "map_viewWmtsMatrixPrefix",
+      "gis|label.map_view.wmts_matrix_prefix", "");
+    this.wmtsMatrixPrefixElem.spellcheck = false;
+    this.wmtsMatrixPrefixElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMatrixPrefixElem.parentNode.style.display = "none";
+
+    this.wmtsMinZoomElem = Controls.addTextField(bodyElem, "map_viewWmtsMinZoom",
+      "gis|label.map_view.zoom_min", "");
+    this.wmtsMinZoomElem.type = "number";
+    this.wmtsMinZoomElem.min = "0";
+    this.wmtsMinZoomElem.step = "1";
+    this.wmtsMinZoomElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMinZoomElem.parentNode.style.flexDirection = "column";
+    this.wmtsMinZoomElem.parentNode.style.width = "100%";
+    this.wmtsMinZoomElem.parentNode.style.display = "none";
+
+    this.wmtsMaxZoomElem = Controls.addTextField(bodyElem, "map_viewWmtsMaxZoom",
+      "gis|label.map_view.zoom_max", "");
+    this.wmtsMaxZoomElem.type = "number";
+    this.wmtsMaxZoomElem.min = "0";
+    this.wmtsMaxZoomElem.step = "1";
+    this.wmtsMaxZoomElem.parentNode.style.marginBottom = "6px";
+    this.wmtsMaxZoomElem.parentNode.style.flexDirection = "column";
+    this.wmtsMaxZoomElem.parentNode.style.width = "100%";
+    this.wmtsMaxZoomElem.parentNode.style.display = "none";
 
     this.maxRequestsPerSecondElem = Controls.addTextField(bodyElem,
       "map_viewMaxRequestsPerSecond", "gis|label.map_view.max_requests_per_second", "20");
@@ -115,13 +148,17 @@ class MapViewDialog extends Dialog
       this.updateProviderKeyVisibility());
     this.mapModeElem.addEventListener("change", () =>
       this.updateProviderKeyVisibility());
-    this.wmsUrlElem.addEventListener("input", () =>
+    this.serviceUrlElem.addEventListener("input", () =>
       this.updateAcceptButtonState());
-    this.wmsLayerElem.addEventListener("input", () =>
+    this.serviceLayerElem.addEventListener("input", () =>
+      this.updateAcceptButtonState());
+    this.wmtsMinZoomElem.addEventListener("input", () =>
+      this.updateAcceptButtonState());
+    this.wmtsMaxZoomElem.addEventListener("input", () =>
       this.updateAcceptButtonState());
     this.updateProviderKeyVisibility();
     this.updateAcceptButtonState();
-   }
+  }
 
   markRequired(inputElem)
   {
@@ -137,14 +174,32 @@ class MapViewDialog extends Dialog
   updateAcceptButtonState()
   {
     const provider = this.providerElem.value;
-    const isWMS = provider === "WMSProvider";
+    const isOgcService = provider === "WMSProvider" || provider === "WMTSProvider";
 
-    if (isWMS)
+    if (isOgcService)
     {
-      const wmsUrlValue = this.wmsUrlElem.value.trim();
-      const wmsLayerValue = this.wmsLayerElem.value.trim();
-      this.acceptButton.disabled =
-        wmsUrlValue.length === 0 || wmsLayerValue.length === 0;
+      const urlValue = this.serviceUrlElem.value.trim();
+      const layerValue = this.serviceLayerElem.value.trim();
+      let isValid = urlValue.length > 0 && layerValue.length > 0;
+
+      if (provider === "WMTSProvider")
+      {
+        const minZoomValue = this.wmtsMinZoomElem.value.trim();
+        const maxZoomValue = this.wmtsMaxZoomElem.value.trim();
+
+        const hasMin = minZoomValue !== "";
+        const hasMax = maxZoomValue !== "";
+        const minZoom = Number(minZoomValue);
+        const maxZoom = Number(maxZoomValue);
+
+        const isMinValid = !hasMin || (this.wmtsMinZoomElem.validity.valid && Number.isInteger(minZoom) && minZoom >= 0);
+        const isMaxValid = !hasMax || (this.wmtsMaxZoomElem.validity.valid && Number.isInteger(maxZoom) && maxZoom >= 0);
+        const isRangeValid = !(hasMin && hasMax) || minZoom <= maxZoom;
+
+        isValid = isValid && isMinValid && isMaxValid && isRangeValid;
+      }
+
+      this.acceptButton.disabled = !isValid;
     }
     else
     {
@@ -178,15 +233,32 @@ class MapViewDialog extends Dialog
     return { utmZoneNumber: parsedNumber, utmZoneLetter };
   }
 
-  buildProviderSetup(provider, providerKey, wmsUrl, wmsLayer)
+  buildProviderSetup(provider, providerKey, serviceUrl, serviceLayer)
   {
     if (provider === "WMSProvider")
     {
       return {
-        baseUrl: wmsUrl || "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
-        layers: wmsLayer || "ortofoto_gris_vigent",
+        baseUrl: serviceUrl || "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+        layers: serviceLayer || "ortofoto_gris_vigent",
         format: "image/png",
         transparent: true
+      };
+    }
+
+    if (provider === "WMTSProvider")
+    {
+      const minZoom = this.wmtsMinZoomElem.value.trim();
+      const maxZoom = this.wmtsMaxZoomElem.value.trim();
+
+      return {
+        baseUrl: serviceUrl || "https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic/MON3857NW/{z}/{x}/{y}.png",
+        layer: serviceLayer || "topografic",
+        tileMatrixSet: this.wmtsMatrixSetElem.value.trim() || "MON3857NW",
+        style: "default",
+        format: "image/png",
+        matrixPrefix: this.wmtsMatrixPrefixElem.value.trim() || "",
+        ...(minZoom === "" ? {} : { minZoom: Number(minZoom) }),
+        ...(maxZoom === "" ? {} : { maxZoom: Number(maxZoom) })
       };
     }
 
@@ -259,6 +331,9 @@ class MapViewDialog extends Dialog
   {
     const provider = this.providerElem.value;
     const isWMS = provider === "WMSProvider";
+    const isWMTS = provider === "WMTSProvider";
+    const isOgcService = isWMS || isWMTS;
+
     const requiresKey = [
       "GoogleMapsProvider",
       "MapBoxProvider",
@@ -275,8 +350,33 @@ class MapViewDialog extends Dialog
     this.heightProviderKeyElem.parentNode.style.display =
       heightModeEnabled ? "block" : "none";
 
-    this.wmsUrlElem.parentNode.style.display = isWMS ? "block" : "none";
-    this.wmsLayerElem.parentNode.style.display = isWMS ? "block" : "none";
+    this.serviceUrlElem.parentNode.style.display = isOgcService ? "block" : "none";
+    this.serviceLayerElem.parentNode.style.display = isOgcService ? "block" : "none";
+
+    const urlLabel = this.serviceUrlElem.parentNode?.firstChild;
+    const layerLabel = this.serviceLayerElem.parentNode?.firstChild;
+
+    if (isOgcService)
+    {
+      const urlKey = isWMTS ? "gis|label.map_view.wmts_url" : "gis|label.map_view.wms_url";
+      const layerKey = isWMTS ? "gis|label.map_view.wmts_layer" : "gis|label.map_view.wms_layer";
+      if (urlLabel)
+      {
+        urlLabel.setAttribute("data-i18n", urlKey);
+        urlLabel.textContent = this.application.i18n.get(urlKey);
+      }
+      if (layerLabel)
+      {
+        layerLabel.setAttribute("data-i18n", layerKey);
+        layerLabel.textContent = this.application.i18n.get(layerKey);
+        layerLabel.classList.add("required");
+      }
+    }
+
+    this.wmtsMatrixSetElem.parentNode.style.display = isWMTS ? "block" : "none";
+    this.wmtsMatrixPrefixElem.parentNode.style.display = isWMTS ? "block" : "none";
+    this.wmtsMinZoomElem.parentNode.style.display = isWMTS ? "flex" : "none";
+    this.wmtsMaxZoomElem.parentNode.style.display = isWMTS ? "flex" : "none";
 
     this.updateAcceptButtonState();
   }
@@ -291,8 +391,8 @@ class MapViewDialog extends Dialog
       ["HEIGHT", "HEIGHT_SHADER", "MARTINI"].includes(mapMode);
     const providerKey = this.providerKeyElem.value;
     const heightProviderKey = this.heightProviderKeyElem.value;
-    const wmsUrl = this.wmsUrlElem.value.trim();
-    const wmsLayer = this.wmsLayerElem.value.trim();
+    const serviceUrl = this.serviceUrlElem.value.trim();
+    const serviceLayer = this.serviceLayerElem.value.trim();
     const maxRequestsPerSecond = Number.parseInt(
       this.maxRequestsPerSecondElem.value, 10) || 20;
 
@@ -305,8 +405,8 @@ class MapViewDialog extends Dialog
     layerGroup.userData[setupName] = this.buildProviderSetup(
       provider,
       providerKey,
-      wmsUrl,
-      wmsLayer
+      serviceUrl,
+      serviceLayer
     );
 
     if (useHeightProvider)
@@ -333,7 +433,7 @@ class MapViewDialog extends Dialog
 
     this.hide();
   }
-
+  
 }
 
 export { MapViewDialog };

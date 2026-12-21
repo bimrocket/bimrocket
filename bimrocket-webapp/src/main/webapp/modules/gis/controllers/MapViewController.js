@@ -15,6 +15,7 @@ import { toUtm, fromUtm } from "../lib/utm-lonlat.js";
 
 import { MapBoxHeightProvider } from "../io/MapBoxHeightProvider.js";
 import { WMSProvider } from "../io/WMSProvider.js";
+import { WMTSProvider } from "../io/WMTSProvider.js";
 import { RateLimiter } from "platform/utils/RateLimiter.js";
 import * as THREE from "three";
 
@@ -28,7 +29,8 @@ const MAP_PROVIDERS =
   "MapTilerProvider": MapTilerProvider,
   "OpenMapTilesProvider": OpenMapTilesProvider,
   "MapBoxHeightProvider": MapBoxHeightProvider,
-  "WMSProvider": WMSProvider
+  "WMSProvider": WMSProvider,
+  "WMTSProvider": WMTSProvider
 };
 
 class MapViewController extends Controller
